@@ -1,7 +1,7 @@
 /* Organize AI — service worker (app shell cache + push hooks) */
-const CACHE = "organizeai-v2";
+const CACHE = "organizeai-v3";
 const SHELL = [
-  "design-a5.html",
+  "design-a10.html",
   "manifest.webmanifest",
   "icon.svg",
   "icon-192.png",
@@ -38,7 +38,7 @@ self.addEventListener("fetch", (event) => {
           }
           return res;
         })
-        .catch(() => caches.match("design-a5.html").then((shell) => (shell && shell.ok) ? shell : Response.error()));
+        .catch(() => caches.match("design-a10.html").then((shell) => (shell && shell.ok) ? shell : Response.error()));
     })
   );
 });
@@ -64,7 +64,7 @@ self.addEventListener("notificationclick", (event) => {
       for (const client of list) {
         if ("focus" in client) return client.focus();
       }
-      if (clients.openWindow) return clients.openWindow("design-a5.html");
+      if (clients.openWindow) return clients.openWindow("design-a10.html");
     })
   );
 });
