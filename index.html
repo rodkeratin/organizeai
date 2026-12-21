@@ -106,6 +106,30 @@
   .crewrow .nm{flex:1;font-weight:600}
   .mocknote{background:#fffbeb;border:1px solid #fde68a;border-radius:12px;padding:10px 12px;font-size:13px;margin-top:12px}
 
+  /* ---------- DARK MODE ---------- */
+  body[data-theme="dark"]{
+    --bg:#12101f; --card:#1d1a30; --ink:#eceaf6; --muted:#a5a0c0; --line:#37325a;
+  }
+  body[data-theme="dark"] .money{background:#241f3d}
+  body[data-theme="dark"] .iconbtn{background:#2c2750;color:#eceaf6}
+  body[data-theme="dark"] #sortBar button{background:#2c2750;color:#cfc9f5}
+  body[data-theme="dark"] #sortBar button.on{background:var(--purple);color:#fff}
+  body[data-theme="dark"] .pbtn{background:#2c2750;color:#cfc9f5}
+  body[data-theme="dark"] .pbtn.on{background:var(--purple);color:#fff}
+  body[data-theme="dark"] .cbtn{background:#2c2750;color:#eceaf6}
+  body[data-theme="dark"] #sendBtn{background:var(--purple);color:#fff}
+  body[data-theme="dark"] .proj.sel{background:#2c2750}
+  body[data-theme="dark"] .proj:active{background:#262244}
+  body[data-theme="dark"] .msg.expense{background:#33300f;border-color:#6b6216}
+  body[data-theme="dark"] .sheet{background:#1d1a30;color:#eceaf6}
+  body[data-theme="dark"] .sheet input,body[data-theme="dark"] .sheet select{background:#12101f;color:#eceaf6;border-color:#37325a}
+  body[data-theme="dark"] .sheet .ghost{background:#2c2750;color:#eceaf6}
+  body[data-theme="dark"] #composer input{background:#12101f;color:#eceaf6}
+  body[data-theme="dark"] header .search input{background:#12101f;color:#eceaf6}
+  body[data-theme="dark"] .mocknote{background:#33300f;border-color:#6b6216;color:#eceaf6}
+  body[data-theme="dark"] .daysep{background:#2c2750;color:#cfc9f5}
+  body[data-theme="dark"] .msg.photo .ph{opacity:.92}
+
   @media (max-width:760px){
     #menuBtn{display:block}
     #sidebar{position:absolute;top:0;bottom:0;left:0;transform:translateX(-105%);transition:transform .25s ease;box-shadow:4px 0 24px rgba(0,0,0,.15)}
@@ -121,6 +145,7 @@
   <button class="hbtn" id="menuBtn">☰ Jobs</button>
   <div class="logo"><span class="dot"></span> Organize AI</div>
   <div class="search"><input id="searchBox" type="search" placeholder="Search jobs & messages…"></div>
+  <button class="hbtn" id="themeBtn">🌙 Dark</button>
   <button class="hbtn" id="crewBtn">👥 Crew</button>
 </header>
 
@@ -294,7 +319,12 @@ function renderList(){
 /* ---------- MAIN ---------- */
 function selectProj(id){
   state.sel=id; const p=proj(); if(p) p.unread=0; save();
-  renderList(); renderMain();
+  /* theme (day / dark) */
+function applyTheme(){ document.body.dataset.theme=state.theme||"light"; $("#themeBtn").textContent=(state.theme==="dark")?"☀️ Day":"🌙 Dark"; }
+$("#themeBtn").addEventListener("click",()=>{ state.theme=(state.theme==="dark")?"light":"dark"; save(); applyTheme(); });
+applyTheme();
+
+renderList(); renderMain();
   $("#sidebar").classList.remove("open"); $("#scrimSide").classList.remove("open");
 }
 function renderMain(){
