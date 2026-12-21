@@ -319,12 +319,7 @@ function renderList(){
 /* ---------- MAIN ---------- */
 function selectProj(id){
   state.sel=id; const p=proj(); if(p) p.unread=0; save();
-  /* theme (day / dark) */
-function applyTheme(){ document.body.dataset.theme=state.theme||"light"; $("#themeBtn").textContent=(state.theme==="dark")?"☀️ Day":"🌙 Dark"; }
-$("#themeBtn").addEventListener("click",()=>{ state.theme=(state.theme==="dark")?"light":"dark"; save(); applyTheme(); });
-applyTheme();
-
-renderList(); renderMain();
+  renderList(); renderMain();
   $("#sidebar").classList.remove("open"); $("#scrimSide").classList.remove("open");
 }
 function renderMain(){
@@ -467,6 +462,11 @@ $("#projList").addEventListener("click",e=>{
   const id=e.target.dataset.star; if(!id) return;
   const p=state.projects.find(x=>x.id===id); if(p){ p.star=!p.star; save(); renderList(); renderMain(); }
 });
+
+/* theme (day / dark) */
+function applyTheme(){ document.body.dataset.theme=state.theme||"light"; $("#themeBtn").textContent=(state.theme==="dark")?"☀️ Day":"🌙 Dark"; }
+$("#themeBtn").addEventListener("click",()=>{ state.theme=(state.theme==="dark")?"light":"dark"; save(); applyTheme(); });
+applyTheme();
 
 renderList(); renderMain();
 </script>
