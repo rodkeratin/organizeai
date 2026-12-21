@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
-<title>CrewBoard — One Screen for You + Your Team</title>
+<title>Organize AI — One Screen for You + Your Team</title>
 <style>
   :root{
     --purple:#6d28d9; --purple2:#8b5cf6; --purple-dark:#4c1d95;
@@ -119,7 +119,7 @@
 
 <header>
   <button class="hbtn" id="menuBtn">☰ Jobs</button>
-  <div class="logo"><span class="dot"></span> CrewBoard</div>
+  <div class="logo"><span class="dot"></span> Organize AI</div>
   <div class="search"><input id="searchBox" type="search" placeholder="Search jobs & messages…"></div>
   <button class="hbtn" id="crewBtn">👥 Crew</button>
 </header>
@@ -345,8 +345,9 @@ function renderMain(){
         <div>${esc(m.text||"")}</div><div class="when">${fmtT(m.t)}</div><button class="del" data-del="${i}">✕</button>`;
     } else {
       el.className="msg "+(m.me?"me":"them");
+      if(m.hidden) el.style.opacity=".45";
       el.innerHTML=`${m.me?"":`<div class="who" style="color:var(--purple)">${esc(m.who)}</div>`}
-        <div>${esc(m.text)}</div><div class="when">${fmtT(m.t)} ${m.me?"✓✓":""}</div><button class="del" data-del="${i}">✕</button>`;
+        <div>${m.hidden?"🙈 Message hidden — tap 👁 to show it again":esc(m.text)}</div><div class="when">${fmtT(m.t)} ${m.me?"✓✓":""}</div><button class="del" style="right:26px" data-hide="${i}" title="Hide / show message">${m.hidden?"👁":"🙈"}</button><button class="del" data-del="${i}">✕</button>`;
     }
     feed.appendChild(el);
   });
@@ -368,6 +369,8 @@ $("#expBtn").addEventListener("click",()=>{
   const p=proj(); p.spent=(+p.spent||0)+n; pushMsg({who:"You",me:true,expense:n,text:note,t:Date.now()});
 });
 $("#feed").addEventListener("click",e=>{
+  const h=e.target.dataset.hide;
+  if(h!==undefined){ const p=proj(); p.msgs[+h].hidden=!p.msgs[+h].hidden; save(); renderMain(); return; }
   const i=e.target.dataset.del; if(i===undefined) return;
   if(confirm("Delete this message?")){ const p=proj(); p.msgs.splice(+i,1); save(); renderList(); renderMain(); }
 });
