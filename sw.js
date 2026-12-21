@@ -1,5 +1,5 @@
 /* Organize AI — service worker (app shell cache + push hooks) */
-const CACHE = "organizeai-v1";
+const CACHE = "organizeai-v2";
 const SHELL = [
   "design-a5.html",
   "manifest.webmanifest",
@@ -29,14 +29,16 @@ self.addEventListener("fetch", (event) => {
   if (event.request.method !== "GET") return;
   event.respondWith(
     caches.match(event.request, { ignoreSearch: true }).then((hit) => {
-      if (hit) return hit;
+      if (hit && hit.ok) return hit;
       return fetch(event.request)
         .then((res) => {
-          const copy = res.clone();
-          caches.open(CACHE).then((cache) => cache.put(event.request, copy)).catch(() => {});
+          if (res.ok) {
+            const copy = res.clone();
+            caches.open(CACHE).then((cache) => cache.put(event.request, copy)).catch(() => {});
+          }
           return res;
         })
-        .catch(() => caches.match("design-a5.html"));
+        .catch(() => caches.match("design-a5.html").then((shell) => (shell && shell.ok) ? shell : Response.error()));
     })
   );
 });
