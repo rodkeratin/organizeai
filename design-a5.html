@@ -3,6 +3,13 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<meta name="theme-color" content="#7c3aed">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="icon-180.png">
+<link rel="icon" type="image/svg+xml" href="icon.svg">
 <title>Organize AI — Design A5 · Agenda + Pendências</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -25,7 +32,7 @@
   }
   *{box-sizing:border-box; -webkit-tap-highlight-color:transparent}
   html,body{margin:0;padding:0;height:100%;overflow-x:hidden}
-  body{font-family:"Inter",-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;font-size:15px;line-height:1.45;background:var(--bg);color:var(--ink);display:flex;flex-direction:column;height:100dvh;overflow:hidden}
+  body{font-family:"Inter",-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;font-size:15px;line-height:1.45;background:var(--bg);color:var(--ink);display:flex;flex-direction:column;height:100vh;height:100dvh;overflow:hidden}
   button{font-family:inherit;cursor:pointer;border:none;background:none;color:inherit}
   input,select,textarea{font-family:inherit}
   .ic{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;flex:0 0 auto;display:block}
@@ -63,7 +70,7 @@
   /* ---------- LEFT DASHBOARD ---------- */
   #sidebar{width:320px;max-width:88vw;background:var(--panel);border-right:1px solid var(--line);display:flex;flex-direction:column;flex:0 0 auto;z-index:20}
   .seg{display:flex;background:var(--panel2);border:1px solid var(--line);border-radius:999px;padding:3px;gap:2px}
-  .seg button{flex:1;padding:6px 4px;border-radius:999px;color:var(--muted);font-size:12.5px;font-weight:600;white-space:nowrap;display:flex;align-items:center;justify-content:center;gap:4px;min-width:0}
+  .seg button{flex:1;padding:6px 4px;border-radius:999px;color:var(--muted);font-size:12.5px;font-weight:600;white-space:nowrap;display:flex;align-items:center;justify-content:center;gap:4px;min-width:0;overflow:hidden;text-overflow:ellipsis}
   .seg button.on{background:var(--grad);color:#fff}
   #sortBar{margin:10px 10px 4px}
   #projList{flex:1;overflow-y:auto;-webkit-overflow-scrolling:touch;padding-top:4px}
@@ -90,7 +97,7 @@
 
   /* ---------- MAIN ---------- */
   #main{flex:1;display:flex;flex-direction:column;min-width:0;background:var(--bg)}
-  #projHead{background:var(--panel);border-bottom:1px solid var(--line);padding:10px 14px 12px;flex:0 0 auto;max-height:62dvh;overflow-y:auto}
+  #projHead{background:var(--panel);border-bottom:1px solid var(--line);padding:10px 14px 12px;flex:0 0 auto;max-height:62vh;max-height:62dvh;overflow-y:auto}
   #projHead .row1{display:flex;align-items:center;gap:6px;flex-wrap:wrap}
   #projTitle{font-family:"Sora","Inter",sans-serif;font-size:17px;font-weight:600;letter-spacing:-0.01em;margin:0;flex:1;min-width:120px}
   .pill{display:inline-flex;align-items:center;gap:7px;font-size:12px;font-weight:600;padding:5px 11px;border-radius:999px;background:var(--panel2);border:1px solid var(--line);color:var(--ink);white-space:nowrap}
@@ -139,7 +146,7 @@
   .msg.filecard .fsize{font-size:12px;color:var(--muted)}
   .seen{font-size:11px;color:var(--muted);align-self:flex-end;margin-top:0;display:flex;align-items:center;gap:4px}
   .seen .ic{width:14px;height:14px}
-  #composerwrap{flex:0 0 auto;padding:10px 12px 12px;background:transparent}
+  #composerwrap{flex:0 0 auto;padding:10px 12px calc(12px + env(safe-area-inset-bottom));background:transparent}
   #composer{background:var(--panel);border:1px solid var(--line);border-radius:999px;box-shadow:var(--shadow);padding:5px 5px 5px 8px;display:flex;gap:4px;align-items:center}
   #composer input{flex:1;border:none;background:transparent;color:var(--ink);padding:9px 6px;font-size:15px;outline:none;min-width:0}
   .cbtn{width:36px;height:36px;border-radius:50%;display:flex;align-items:center;justify-content:center;flex:0 0 auto;color:var(--muted)}
@@ -171,7 +178,7 @@
   .chk{width:24px;height:24px;border-radius:50%;border:2px solid var(--muted);display:flex;align-items:center;justify-content:center;flex:0 0 auto;color:#fff;padding:0}
   .chk .ic{width:13px;height:13px;stroke-width:2.6}
   .chk.done{background:#00c875;border-color:#00c875}
-  .ntform{display:grid;grid-template-columns:1fr 128px 96px 140px auto;gap:6px;margin-top:10px}
+  .ntform{display:grid;grid-template-columns:minmax(0,1fr) 128px 96px 140px auto;gap:6px;margin-top:10px}
   .tin{border:1px solid var(--line);background:var(--panel2);color:var(--ink);border-radius:9px;padding:8px;font-size:13.5px;min-width:0;outline:none}
   .tin:focus{border-color:rgba(168,85,247,.5)}
   .ntadd{background:var(--violet);color:#fff;font-weight:700;font-size:13px;padding:0 14px;border-radius:9px;display:inline-flex;align-items:center;gap:5px}
@@ -184,21 +191,52 @@
   .avt.xl{width:46px;height:46px;font-size:16px}
 
   /* ---------- MODALS ---------- */
-  .scrim{position:fixed;inset:0;background:rgba(8,6,18,.55);display:none;align-items:flex-end;justify-content:center;z-index:50}
+  .scrim{position:fixed;inset:0;background:rgba(8,6,18,.55);display:none;align-items:center;justify-content:center;z-index:50;padding:12px 12px calc(12px + env(safe-area-inset-bottom))}
   .scrim.open{display:flex}
-  .sheet{background:var(--panel);color:var(--ink);width:100%;max-width:520px;border-radius:20px 20px 0 0;padding:18px 18px 26px;max-height:88dvh;overflow-y:auto}
-  .sheet h3{font-family:"Sora","Inter",sans-serif;margin:0 0 12px;font-size:17px;font-weight:600;letter-spacing:-0.01em}
+  .sheet{background:var(--panel);color:var(--ink);width:min(520px,94vw);border-radius:20px;padding:0;max-height:86vh;max-height:86dvh;display:flex;flex-direction:column;overflow:hidden;box-shadow:var(--shadow)}
+  .sheet .shead{padding:18px 20px 6px;flex:0 0 auto}
+  .sheet .sbody{padding:8px 20px 14px;overflow-y:auto;flex:1 1 auto;min-height:0;min-width:0}
+  .sheet .sfoot{padding:8px 20px 18px;flex:0 0 auto}
+  .sheet .sfoot button.big{margin-top:0}
+  .sheet .sfoot button.big + button.big{margin-top:10px}
+  .sheet h3{font-family:"Sora","Inter",sans-serif;margin:0;font-size:17px;font-weight:600;letter-spacing:-0.01em}
   .sheet label{font-size:12.5px;font-weight:600;color:var(--muted);display:block;margin:12px 0 5px}
   .sheet input,.sheet select{width:100%;border:1px solid var(--line);border-radius:10px;padding:11px;font-size:15px;outline:none;background:var(--panel2);color:var(--ink)}
-  .sheet .big{width:100%;padding:13px;border-radius:12px;font-weight:700;font-size:15.5px;margin-top:16px}
-  .sheet .primary{background:var(--violet);color:#fff}
-  .sheet .danger{background:rgba(251,77,109,.12);color:#fb4d6d}
-  .sheet .ghost{background:var(--panel2);color:var(--ink)}
+  .sheet button.big{width:100%;padding:13px;border-radius:12px;font-weight:700;font-size:15.5px;margin-top:16px}
+  .sheet button.big .ic{width:18px;height:18px;vertical-align:-3px}
+  .sheet button.primary{background:var(--violet);color:#fff}
+  .sheet button.danger{background:rgba(251,77,109,.12);color:#fb4d6d}
+  .sheet button.ghost{background:var(--panel2);color:var(--ink)}
   .crewrow{display:flex;align-items:center;gap:10px;padding:9px 2px;border-bottom:1px solid var(--line);font-size:15px}
-  .crewrow .nm{flex:1;font-weight:500;min-width:0;cursor:pointer}
+  .crewrow .nm{flex:1;font-weight:500;min-width:0;cursor:pointer;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
   .crewrow .iconbtn{width:auto;height:34px;padding:0 10px;gap:6px;font-size:13px;font-weight:600}
+  /* ---------- CREW ROWS (premium) ---------- */
+  .avt.cav{width:44px;height:44px;font-size:15px}
+  .crewrow2{display:flex;align-items:center;gap:12px;padding:12px 0;border-bottom:1px solid var(--line);min-width:0}
+  .crewrow2:last-child{border-bottom:none}
+  .crewrow2 .cmid{flex:1 1 auto;min-width:0}
+  .crewrow2 .cnm{display:flex;align-items:center;gap:6px;font-size:15px;font-weight:600;cursor:pointer;min-width:0}
+  .crewrow2 .cnmt{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0}
+  .crewrow2 .cnm .ic{width:13px;height:13px;color:var(--muted);flex:0 0 auto}
+  .crewrow2 .csub{font-size:12px;color:var(--muted);margin-top:1px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .crewrow2 .cacts{display:flex;gap:4px;flex:0 0 auto}
+  .crewrow2 .cacts .iconbtn{width:36px;height:36px;border-radius:10px}
+  .crewrow2 .cacts .iconbtn .ic{width:18px;height:18px}
+  .crewrow2 .wabtn{color:#22c55e;background:rgba(34,197,94,.13)}
+  .crewrow2 .wabtn:hover{background:rgba(34,197,94,.22);color:#22c55e}
+  .youtag{font-size:9.5px;font-weight:700;letter-spacing:.5px;text-transform:uppercase;background:var(--avbg);color:var(--avink);padding:2px 7px;border-radius:999px;flex:0 0 auto;white-space:nowrap}
+  .npavtrow{display:flex;align-items:center;gap:12px;margin:2px 0 4px}
+  .npavtrow .fadd{flex:0 0 auto}
+  /* ---------- SETTINGS ---------- */
+  .setsect{font-family:"Sora","Inter",sans-serif;font-size:12.5px;font-weight:700;letter-spacing:.5px;text-transform:uppercase;color:var(--muted);margin:20px 0 8px}
+  .setsect:first-child{margin-top:2px}
+  .platlbl{font-size:13px;font-weight:700;color:var(--ink);margin:12px 0 2px}
+  .installstep{display:flex;gap:10px;padding:8px 2px;border-bottom:1px solid var(--line);font-size:14px;align-items:flex-start}
+  .installstep:last-child{border-bottom:none}
+  .installstep .n{width:22px;height:22px;border-radius:50%;background:var(--avbg);color:var(--avink);font-size:12px;font-weight:700;display:flex;align-items:center;justify-content:center;flex:0 0 auto;margin-top:1px}
+  .installstep .tx{flex:1;min-width:0}
   .sheetnote{font-size:12.5px;color:var(--muted);margin-top:12px;display:flex;align-items:center;gap:6px;flex-wrap:wrap}
-  .addgrid{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:6px}
+  .addgrid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:8px;margin-bottom:6px}
   .fadd{display:flex;align-items:center;justify-content:center;gap:7px;padding:11px 8px;border-radius:10px;background:var(--panel2);border:1px solid var(--line);color:var(--ink);font-size:13.5px;font-weight:600}
   .fadd:hover{border-color:rgba(168,85,247,.5)}
   .fadd .ic{width:17px;height:17px}
@@ -224,7 +262,7 @@
   #guestBanner button{background:rgba(255,255,255,.22);color:#fff;font-weight:700;font-size:13px;padding:6px 12px;border-radius:999px;display:inline-flex;align-items:center;gap:6px;flex:0 0 auto}
   #guestBanner button .ic{width:14px;height:14px}
   body.guest #sidebar{display:none}
-  body.guest #menuBtn,body.guest #crewBtn,body.guest header .search{display:none}
+  body.guest #menuBtn,body.guest #crewBtn,body.guest #settingsBtn,body.guest header .search{display:none}
   .gtag{font-size:10px;font-weight:700;letter-spacing:.5px;text-transform:uppercase;background:rgba(34,211,238,.22);color:inherit;border:1px solid rgba(34,211,238,.45);padding:1px 6px;border-radius:999px;margin-left:6px;vertical-align:1px}
   .seg.locked{opacity:.55;pointer-events:none}
   .switch{position:relative;width:46px;height:26px;flex:0 0 auto;display:inline-block}
@@ -240,8 +278,8 @@
   .linkrow .copybtn{flex:0 0 auto;display:inline-flex;align-items:center;gap:6px;padding:0 14px;border-radius:10px;background:var(--violet);color:#fff;font-weight:700;font-size:13.5px}
   .linkrow .copybtn .ic{width:15px;height:15px}
   .guestname-row{display:flex;align-items:center;gap:10px;padding:9px 2px;border-bottom:1px solid var(--line);font-size:14.5px}
-  .guestname-row .nm{flex:1;min-width:0;font-weight:500}
-  #guestNameBar{flex:0 0 auto;padding:10px 12px 12px;display:none}
+  .guestname-row .nm{flex:1;min-width:0;font-weight:500;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  #guestNameBar{flex:0 0 auto;padding:10px 12px calc(12px + env(safe-area-inset-bottom));display:none}
   #guestNameBar .inner{background:var(--panel);border:1px solid var(--line);border-radius:16px;box-shadow:var(--shadow);padding:12px}
   #guestNameBar label{font-size:12.5px;font-weight:600;color:var(--muted);display:block;margin-bottom:6px}
   #guestNameBar .row{display:flex;gap:8px}
@@ -249,10 +287,10 @@
   #guestNameBar button{background:var(--violet);color:#fff;font-weight:700;padding:0 16px;border-radius:10px;font-size:14px}
 
   /* ---------- VIEWS ---------- */
-  #viewHome,#viewPend{flex:1;min-height:0;display:none;flex-direction:column;overflow:hidden}
+  #viewHome,#viewPend{flex:1;min-height:0;min-width:0;display:none;flex-direction:column;overflow:hidden}
 
   /* ---------- HOME / AGENDA GIGANTE ---------- */
-  #homeWrap{flex:1;display:flex;min-height:0}
+  #homeWrap{flex:1;display:flex;min-height:0;min-width:0}
   #rail{width:240px;flex:0 0 auto;background:var(--panel);border-right:1px solid var(--line);padding:14px 10px;display:flex;flex-direction:column;gap:2px;overflow-y:auto}
   .railnav{display:flex;align-items:center;gap:10px;padding:9px 10px;border-radius:10px;color:var(--muted);font-weight:600;font-size:14px;width:100%;text-align:left}
   .railnav:hover{color:var(--ink);background:var(--panel2)}
@@ -277,9 +315,9 @@
   #newTaskBtn{height:36px;padding:0 16px;border-radius:11px;background:var(--grad);color:#fff;font-weight:700;font-size:13.5px;display:inline-flex;align-items:center;gap:6px;box-shadow:0 6px 18px rgba(124,58,237,.25)}
   #newTaskBtn .ic{width:15px;height:15px}
   #calScroll{flex:1;overflow-y:auto;-webkit-overflow-scrolling:touch;min-height:0}
-  .calgrid{display:grid;grid-template-columns:repeat(7,1fr);gap:1px;background:var(--line);border:1px solid var(--line);border-radius:14px;overflow:hidden}
+  .calgrid{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:1px;background:var(--line);border:1px solid var(--line);border-radius:14px;overflow:hidden}
   .calhead{background:var(--panel);font-size:11.5px;font-weight:700;color:var(--muted);text-align:center;padding:8px 2px;letter-spacing:.4px;text-transform:capitalize}
-  .calcell{background:var(--panel);min-height:94px;padding:6px;display:flex;flex-direction:column;gap:3px;cursor:pointer;align-items:stretch}
+  .calcell{background:var(--panel);min-height:94px;min-width:0;padding:6px;display:flex;flex-direction:column;gap:3px;cursor:pointer;align-items:stretch}
   .calcell:hover{background:var(--selbg)}
   .calcell.off{opacity:.35}
   .calcell.sel{background:rgba(124,58,237,.10)}
@@ -293,11 +331,11 @@
   .dots{display:none;gap:3px;padding:2px;align-items:center}
   .dots .cdot{width:6px;height:6px;border-radius:50%}
   .dots .dcount{font-size:10px;color:var(--muted);font-weight:700}
-  #yearGrid{display:none;grid-template-columns:repeat(4,1fr);gap:14px}
+  #yearGrid{display:none;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px}
   .mini{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:10px}
   .mini .mtitle{font-family:"Sora","Inter",sans-serif;font-size:13.5px;font-weight:600;text-transform:capitalize;margin-bottom:7px;cursor:pointer}
   .mini .mtitle:hover{color:var(--avink)}
-  .mini .mgrid{display:grid;grid-template-columns:repeat(7,1fr);gap:2px}
+  .mini .mgrid{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:2px}
   .mini .md{height:13px;border-radius:3px;background:var(--panel2);position:relative}
   .mini .md.has{cursor:pointer}
   .mini .md .dia{position:absolute;right:1px;top:0;font-size:8px;line-height:1;color:#e2445c}
@@ -315,7 +353,7 @@
   .dtask:hover{border-color:rgba(168,85,247,.45)}
   .dtask .tm{font-size:12px;color:var(--muted);width:38px;flex:0 0 auto;padding-top:3px;font-weight:600}
   .dtask .dbody{flex:1;min-width:0}
-  .dtask .dt{font-size:14px;font-weight:600;line-height:1.3}
+  .dtask .dt{font-size:14px;font-weight:600;line-height:1.3;overflow-wrap:break-word}
   .dtask.done .dt{text-decoration:line-through;color:var(--muted)}
   .dtask .dmeta{display:flex;align-items:center;gap:7px;margin-top:5px;flex-wrap:wrap}
   .ptag{font-size:11px;font-weight:700;padding:2px 8px;border-radius:999px;display:inline-flex;align-items:center;gap:5px}
@@ -330,7 +368,7 @@
   .pendhead h2{font-family:"Sora","Inter",sans-serif;font-size:23px;font-weight:700;letter-spacing:-0.01em;margin:0}
   .pendhead .psub{color:var(--muted);font-size:13px;margin-top:2px}
   #pendSeg{max-width:340px;margin-top:14px}
-  .counters{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:16px 0 6px}
+  .counters{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin:16px 0 6px}
   .counter{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:14px 10px;text-align:center}
   .counter .cnum{font-size:27px;font-weight:800;letter-spacing:-0.02em;display:flex;align-items:center;justify-content:center;gap:7px}
   .counter .cnum .pdot{width:9px;height:9px;border-radius:50%}
@@ -358,6 +396,8 @@
   /* ---------- TAB BAR (phone) ---------- */
   #tabbar{display:none}
   @media (max-width:760px){
+    .sheet{max-height:88vh;max-height:88dvh}
+    .scrim{padding:10px}
     header{gap:6px;padding:0 8px}
     #menuBtn{display:flex}
     #menuBtn span{display:none}
@@ -385,13 +425,13 @@
     #pendInner{padding:14px 12px 22px}
     .urow .wl{width:90px}
     /* project tasks form */
-    .ntform{grid-template-columns:1fr 1fr}
+    .ntform{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
     /* tab bar */
-    #tabbar{display:flex;position:fixed;left:0;right:0;bottom:0;height:58px;background:var(--panel);border-top:1px solid var(--line);z-index:45}
+    #tabbar{display:flex;position:fixed;left:0;right:0;bottom:0;height:calc(58px + env(safe-area-inset-bottom));padding-bottom:env(safe-area-inset-bottom);background:var(--panel);border-top:1px solid var(--line);z-index:45}
     #tabbar button{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;font-size:10.5px;color:var(--muted);font-weight:600}
     #tabbar button .ic{width:21px;height:21px}
     #tabbar button.on{color:var(--avink)}
-    #layout,#viewHome,#viewPend{padding-bottom:58px}
+    #layout,#viewHome,#viewPend{padding-bottom:calc(58px + env(safe-area-inset-bottom))}
     body.guest #tabbar{display:none}
     body.guest #layout{padding-bottom:0}
   }
@@ -440,6 +480,8 @@
     <symbol id="i-alert" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><line x1="12" x2="12" y1="8" y2="12"/><line x1="12" x2="12.01" y1="16" y2="16"/></symbol>
     <symbol id="i-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></symbol>
     <symbol id="i-camera" viewBox="0 0 24 24"><path d="M14.5 4h-5L7 7H4a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V9a2 2 0 0 0-2-2h-3l-2.5-3z"/><circle cx="12" cy="13" r="3"/></symbol>
+    <symbol id="i-gear" viewBox="0 0 24 24"><path d="M12.22 2h-.44a2 2 0 0 0-2 2v.18a2 2 0 0 1-1 1.73l-.43.25a2 2 0 0 1-2 0l-.15-.08a2 2 0 0 0-2.73.73l-.22.38a2 2 0 0 0 .73 2.73l.15.1a2 2 0 0 1 1 1.72v.51a2 2 0 0 1-1 1.74l-.15.09a2 2 0 0 0-.73 2.73l.22.38a2 2 0 0 0 2.73.73l.15-.08a2 2 0 0 1 2 0l.43.25a2 2 0 0 1 1 1.73V20a2 2 0 0 0 2 2h.44a2 2 0 0 0 2-2v-.18a2 2 0 0 1 1-1.73l.43-.25a2 2 0 0 1 2 0l.15.08a2 2 0 0 0 2.73-.73l.22-.39a2 2 0 0 0-.73-2.73l-.15-.08a2 2 0 0 1-1-1.74v-.5a2 2 0 0 1 1-1.74l.15-.09a2 2 0 0 0 .73-2.73l-.22-.38a2 2 0 0 0-2.73-.73l-.15.08a2 2 0 0 1-2 0l-.43-.25a2 2 0 0 1-1-1.73V4a2 2 0 0 0-2-2z"/><circle cx="12" cy="12" r="3"/></symbol>
+    <symbol id="i-bell" viewBox="0 0 24 24"><path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9"/><path d="M10.3 21a1.94 1.94 0 0 0 3.4 0"/></symbol>
   </defs>
 </svg>
 
@@ -459,6 +501,7 @@
     </div>
   </div>
   <button class="hbtn icobtn" id="themeBtn" aria-label="Toggle day / dark mode"><svg class="ic ic-moon"><use href="#i-moon"/></svg><svg class="ic ic-sun"><use href="#i-sun"/></svg></button>
+  <button class="hbtn icobtn" id="settingsBtn" aria-label="Settings"><svg class="ic"><use href="#i-gear"/></svg></button>
   <button class="hbtn" id="crewBtn" aria-label="Crew"><svg class="ic"><use href="#i-users"/></svg><span id="crewLbl">Crew</span></button>
 </header>
 
@@ -472,6 +515,7 @@
       <button class="railnav" data-nav="pend"><svg class="ic"><use href="#i-check-circle"/></svg><span data-lk="panelWord">Painel</span></button>
       <button class="railnav" data-nav="team"><svg class="ic"><use href="#i-users"/></svg><span data-lk="navTeam">Equipe</span></button>
       <button class="railnav" data-nav="docs"><svg class="ic"><use href="#i-file-text"/></svg><span data-lk="navDocs">Documentos</span></button>
+      <button class="railnav" data-nav="settings"><svg class="ic"><use href="#i-gear"/></svg><span data-lk="settingsTitle">Configurações</span></button>
       <div class="secttl" data-lk="myProjects" style="margin-top:14px">Meus projetos</div>
       <div id="railProjects"></div>
     </aside>
@@ -617,7 +661,8 @@
 
 <!-- ADD / EDIT PROJECT -->
 <div class="scrim" id="projModal"><div class="sheet">
-  <h3 id="projModalTitle">Add Project</h3>
+  <div class="shead"><h3 id="projModalTitle">Add Project</h3></div>
+  <div class="sbody">
   <label id="fNameLbl">Project name</label>
   <input id="fName" placeholder="e.g. TAIFF Event — Miami">
   <label id="fStatusLbl">Status</label>
@@ -628,13 +673,17 @@
   </div>
   <label id="fWaLbl">WhatsApp group invite link (optional — create the group free inside WhatsApp, paste its invite link)</label>
   <input id="fWa" placeholder="https://chat.whatsapp.com/...">
+  </div>
+  <div class="sfoot">
   <button class="big primary" id="saveProjBtn">Save Project</button>
   <button class="big ghost closeLbl" data-close>Cancel</button>
+  </div>
 </div></div>
 
 <!-- FILES -->
 <div class="scrim" id="filesModal"><div class="sheet">
-  <h3 id="filesTitle">Files</h3>
+  <div class="shead"><h3 id="filesTitle">Files</h3></div>
+  <div class="sbody">
   <div class="addgrid">
     <button class="fadd" data-kind="photo" data-accept="image/*"><svg class="ic"><use href="#i-image"/></svg> <span data-fk="addPhoto">Add photo</span></button>
     <button class="fadd" data-kind="video" data-accept="video/*"><svg class="ic"><use href="#i-film"/></svg> <span data-fk="addVideo">Add video</span></button>
@@ -643,21 +692,27 @@
     <button class="fadd" data-kind="file" data-accept=""><svg class="ic"><use href="#i-file"/></svg> <span data-fk="addFile">Add file</span></button>
   </div>
   <div id="filesList"></div>
+  </div>
+  <div class="sfoot">
   <button class="big ghost closeLbl" data-close>Close</button>
+  </div>
 </div></div>
 <input type="file" id="filePicker" multiple hidden>
 <input type="file" id="photoPicker" accept="image/*" hidden>
 
 <!-- GUEST ACCESS -->
 <div class="scrim" id="guestModal"><div class="sheet">
-  <h3 id="guestModalTitle">Guest access</h3>
-  <div id="guestBody"></div>
+  <div class="shead"><h3 id="guestModalTitle">Guest access</h3></div>
+  <div class="sbody" id="guestBody"></div>
+  <div class="sfoot">
   <button class="big ghost closeLbl" data-close>Close</button>
+  </div>
 </div></div>
 
 <!-- TASK FORM -->
 <div class="scrim" id="taskModal"><div class="sheet">
-  <h3 id="taskModalTitle">Nova tarefa</h3>
+  <div class="shead"><h3 id="taskModalTitle">Nova tarefa</h3></div>
+  <div class="sbody">
   <label data-lk="fTaskTitle">Título da tarefa</label>
   <input id="tTitle">
   <label data-lk="fProject">Projeto</label>
@@ -668,23 +723,71 @@
   <input id="tDate" type="date">
   <label data-lk="fTime">Hora</label>
   <input id="tTime" type="time">
+  </div>
+  <div class="sfoot">
   <button class="big primary" id="saveTaskBtn" data-lk="saveTask">Salvar tarefa</button>
   <button class="big ghost closeLbl" data-close data-lk="cancel">Cancelar</button>
+  </div>
 </div></div>
 
 <!-- EQUIPE -->
 <div class="scrim" id="crewModal"><div class="sheet">
-  <h3 id="crewTitle">Equipe — colaboradores</h3>
-  <div id="crewList"></div>
+  <div class="shead"><h3 id="crewTitle">Equipe — colaboradores</h3></div>
+  <div class="sbody" id="crewList"></div>
+  <div class="sfoot">
   <button class="big primary" id="addPersonBtn" style="background:var(--grad)"><span data-lk="addPerson">Adicionar colaborador</span></button>
   <button class="big ghost closeLbl" data-close>Close</button>
+  </div>
+</div></div>
+
+<!-- PERSON INVITE LINK -->
+<div class="scrim" id="inviteModal"><div class="sheet">
+  <div class="shead"><h3 id="inviteTitle">Convite</h3></div>
+  <div class="sbody" id="inviteBody"></div>
+  <div class="sfoot">
+  <button class="big ghost closeLbl" data-close>Close</button>
+  </div>
+</div></div>
+
+<!-- ADD COLLABORATOR -->
+<div class="scrim" id="personModal"><div class="sheet">
+  <div class="shead"><h3 id="personTitle">Adicionar colaborador</h3></div>
+  <div class="sbody" id="personBody"></div>
+  <div class="sfoot" id="personFoot"></div>
+</div></div>
+
+<!-- SETTINGS -->
+<div class="scrim" id="settingsModal"><div class="sheet">
+  <div class="shead"><h3 data-lk="settingsTitle">Configurações</h3></div>
+  <div class="sbody">
+    <div class="setsect" data-lk="setLang">Idioma</div>
+    <div class="seg" id="setLangSeg">
+      <button data-slang="en">English</button>
+      <button data-slang="es">Español</button>
+      <button data-slang="pt">Português</button>
+    </div>
+    <div class="setsect" data-lk="setTheme">Tema</div>
+    <div class="togrow"><span class="tl" id="setThemeLbl">Escuro</span><label class="switch"><input type="checkbox" id="setThemeTog"><span class="track"></span></label></div>
+    <div class="setsect" data-lk="setNotif">Notificações</div>
+    <div class="sheetnote" id="notifState" style="margin-top:0"></div>
+    <button class="big primary" id="notifEnableBtn" data-lk="notifEnable">Ativar notificações</button>
+    <button class="big ghost" id="notifTestBtn" data-lk="notifTest">Enviar notificação de teste</button>
+    <div class="sheetnote" data-lk="notifNote"></div>
+    <div class="setsect" data-lk="setInstall">Instalar o app</div>
+    <div id="installBody"></div>
+  </div>
+  <div class="sfoot">
+  <button class="big ghost closeLbl" data-close>Close</button>
+  </div>
 </div></div>
 
 <!-- HIDDEN PROJECTS -->
 <div class="scrim" id="hiddenModal"><div class="sheet">
-  <h3 id="hiddenTitle">Hidden projects</h3>
-  <div id="hiddenList"></div>
+  <div class="shead"><h3 id="hiddenTitle">Hidden projects</h3></div>
+  <div class="sbody" id="hiddenList"></div>
+  <div class="sfoot">
   <button class="big ghost closeLbl" data-close>Close</button>
+  </div>
 </div></div>
 
 <script>
@@ -693,11 +796,11 @@ const KEY="organizeai_mock_a5";
 const LOCALES={en:"en-US",es:"es-ES",pt:"pt-BR"};
 const T={
 en:{searchPh:"Search jobs and messages...",jobs:"Jobs",crew:"Crew",sortLatest:"Latest",sortOldest:"Oldest",sortAZ:"A – Z",sortPriority:"Priority",allProjects:"All projects",hiddenTap:n=>`Hidden (${n}) — tap to manage`,addProject:"Add Project",editProject:"Edit Project",projectName:"Project name",projectNamePh:"e.g. TAIFF Event — Miami",status:"Status",newStatusOpt:"+ New status…",newStatusName:"New status name",newStatusPh:"e.g. Waiting on client",waLabel:"WhatsApp group invite link (optional — create the group free inside WhatsApp, paste its invite link)",saveProject:"Save Project",cancel:"Cancel",close:"Close",st_spending:"Spending",st_working:"Working",st_inprogress:"In Progress",st_finished:"Finished",progress:"Progress",done:"Done",files:"Files",photos:"Photos",videos:"Videos",audio:"Audio",filesEmpty:"No files yet. Add the first one above.",addPhoto:"Add photo",addVideo:"Add video",addAudio:"Add audio",addPdf:"Add PDF",addFile:"Add file",deleteLbl:"Delete",composerPh:"Message this project...",seenByYou:"Seen by you",noMessages:"No messages yet",youPrefix:"You: ",photoWord:"Photo",pickTitle:"Pick a project",pickSub:"All your jobs and their messages live here.<br>No more scattered group chats.",noMatches:q=>`No matches for &ldquo;${q}&rdquo;.`,clearSearch:"Clear search",noProjectsYet:"No projects yet. Tap Add Project.",crewTitle:"Crew — who is on",crewYou:"You — just you for now. In the real version, your crew joins by invite.",onNow:"On now",away:"Away",offline:"Offline",hiddenTitle:"Hidden projects",unhide:"Unhide",nothingHidden:"Nothing hidden.",today:"Today",msgHidden:"Message hidden — tap the eye icon to show it again",fileHidden:"File hidden",delMsgConfirm:"Delete this message?",delProjConfirm:n=>`Delete "${n}" and all its messages?`,delForeverConfirm:"Delete forever?",waAlert:"No WhatsApp group linked yet.\n\n1) Create a group for this project inside WhatsApp (free).\n2) In the group: tap the group name, then Invite via link, then Copy.\n3) Come back, tap Edit on this project, paste the link, and Save.\n\nThen this button opens the group in one tap.",nameRequired:"Give the project a name.",statusNameRequired:"Type the new status name, or pick an existing status.",sampleName:"Sample Project",kind_photo:"Photo",kind_video:"Video",kind_audio:"Audio",kind_pdf:"PDF",kind_file:"File",titleWa:"Open this project's WhatsApp group",titleGuest:"Guest access",titleStar:"Star / priority",titleEdit:"Edit project",titleHide:"Hide project",titleDelete:"Delete project",titlePhoto:"Add photo",titleSend:"Send",hideMsgLbl:"Hide or show message",delMsgLbl:"Delete message",delFileLbl:"Delete file",starLbl:"Star project",guestAccess:"Guest access",guestLinkLabel:"Guest link for this project",copy:"Copy",copied:"Copied",guestCanComment:"Guests can comment",guestCanUpload:"Guests can upload files",guestViewBtn:"Preview guest view",guestBanner:"You are seeing this project as a guest",exit:"Exit",guestsList:"Guests",guestsEmpty:"No guests yet. Share the link and they appear here.",turnOffLink:"Turn off link",turnOnLink:"Turn on link",linkOffNote:"The link is off. Guests cannot open this project.",oldLinkDead:"Turning it on creates a NEW link — the old link no longer works.",guestNamePrompt:"Your name (shown with your messages)",guestNamePh:"e.g. Nayara",joinBtn:"Join as guest",guestTag:"Guest",guestComposerPh:"Write as a guest...",removeGuest:"Remove",guestOffAlert:"Turn the guest link on first.",t1:"Welcome — tap me, I teach you every button. This ONE sample project shows you how everything works. Nothing else is loaded: no other projects, no crew, nobody. A clean start.",t2:"Try it: type a message below and tap the round send button. Tap the star to make this project a priority, and tap the percentage buttons above to move progress. Tap the Files button to add documents, photos, videos, audio and PDFs — everything about the project lives in here.",t3:"Make it yours: tap the pencil icon at the top to rename this project, link its WhatsApp group, or create your own status. Use the link icon to give a guest access to ONLY this project. Tap the globe at the top to switch between English, Español and Português. When you are ready, tap Add Project and create YOUR first real project.",
-navHome:"Home",navAgenda:"Agenda",navProjects:"Projects",navTasks:"Tasks",navTeam:"Team",navDocs:"Documents",myProjects:"My projects",segMonth:"Month",segYear:"Year",todayBtn:"Today",newTask:"New task",addTask:"Add task",fTaskTitle:"Task title",fTaskTitlePh:"e.g. Call the supplier",fProject:"Project",fAssignee:"Who does it",fDate:"Date",fTime:"Time",saveTask:"Save task",tasksWord:"Tasks",tasksCount:n=>n===1?"1 task":`${n} tasks`,noTasksDay:"No tasks this day.",noTasksProj:"No tasks yet. Add the first one below.",taskTitleRequired:"Give the task a title.",monthSummary:(n,p)=>`${n} tasks · ${p} active projects`,pendTitle:"Pendings Panel",pendSub:"Overview of projects and people",pendProjects:"Projects",pendPeople:"People",panelWord:"Panel",pendActive:"Active pendings",pendOverdue:"Overdue",pendAvg:"Average progress",perProject:"By project",perPerson:"By collaborator",pendOf:n=>n===1?"1 pending":`${n} pending`,tasksFraction:(x,y)=>`${x} of ${y} tasks`,tasksW:"tasks",overdueW:"overdue",thisWeekW:"this week",workload:"Workload",pendToday:n=>`Pending today: ${n}`,pendDay:n=>`Pending on this day: ${n}`,doneWeek:n=>`Done this week: ${n}`,teamTitle:"Team — collaborators",addPerson:"Add collaborator",photoBtn:"Photo",namePrompt:"Collaborator name:",editNamePrompt:"Name:",addPhotoNow:"Add a photo for this person now?",removePersonConfirm:n=>`Remove ${n} from the team?`},
+navHome:"Home",navAgenda:"Agenda",navProjects:"Projects",navTasks:"Tasks",navTeam:"Team",navDocs:"Documents",myProjects:"My projects",segMonth:"Month",segYear:"Year",todayBtn:"Today",newTask:"New task",addTask:"Add task",fTaskTitle:"Task title",fTaskTitlePh:"e.g. Call the supplier",fProject:"Project",fAssignee:"Who does it",fDate:"Date",fTime:"Time",saveTask:"Save task",tasksWord:"Tasks",tasksCount:n=>n===1?"1 task":`${n} tasks`,noTasksDay:"No tasks this day.",noTasksProj:"No tasks yet. Add the first one below.",taskTitleRequired:"Give the task a title.",monthSummary:(n,p)=>`${n} tasks · ${p} active projects`,pendTitle:"Pendings Panel",pendSub:"Overview of projects and people",pendProjects:"Projects",pendPeople:"People",panelWord:"Panel",pendActive:"Active pendings",pendOverdue:"Overdue",pendAvg:"Average progress",perProject:"By project",perPerson:"By collaborator",pendOf:n=>n===1?"1 pending":`${n} pending`,tasksFraction:(x,y)=>`${x} of ${y} tasks`,tasksW:"tasks",overdueW:"overdue",thisWeekW:"this week",workload:"Workload",pendToday:n=>`Pending today: ${n}`,pendDay:n=>`Pending on this day: ${n}`,doneWeek:n=>`Done this week: ${n}`,teamTitle:"Team — collaborators",addPerson:"Add collaborator",photoBtn:"Photo",namePrompt:"Collaborator name:",editNamePrompt:"Name:",addPhotoNow:"Add a photo for this person now?",removePersonConfirm:n=>`Remove ${n} from the team?`,youTag:"You",titleLink:"Personal link",titleWhats:"Send invite on WhatsApp",inviteTitle:n=>`Invite for ${n}`,personLinkLabel:"Personal access link",sendWhatsApp:"Send on WhatsApp",inviteMsg:(n,l)=>`Hi ${n}! Your Organize AI access: ${l} — tap to join and see your tasks.`,linkOffState:"This link is off.",personNameLbl:"Name",personNamePh:"e.g. Nayara",savePerson:"Save collaborator",personNameRequired:"Give the collaborator a name.",personCreated:n=>`${n} is on the team! Send the access link now:`,doneBtn:"Done",settingsTitle:"Settings",setLang:"Language",setTheme:"Theme",themeDark:"Dark",themeLight:"Light",setNotif:"Notifications",notifEnable:"Enable notifications",notifTest:"Send test notification",notifOn:"Notifications are ON on this device.",notifOff:"Notifications are not enabled yet.",notifDenied:"Notifications were blocked in the browser settings.",notifUnsupported:"Notifications are not supported here.",notifNote:"On this device the notifications are local. Real push for the whole team — even with the app closed — arrives with the synced version.",notifTestTitle:"Organize AI",notifTestBody:"Organize AI — notifications working",setInstall:"Install the app",iosTitle:"iPhone (Safari)",iosStep1:"Tap the Share button",iosStep2:"Tap “Add to Home Screen”",iosStep3:"Tap “Add” — Organize AI opens like an app",andTitle:"Android (Chrome)",andStep1:"Tap the ⋮ menu",andStep2:"Tap “Install app” or “Add to Home screen”",andStep3:"Confirm — Organize AI opens like an app"},
 es:{searchPh:"Buscar trabajos y mensajes...",jobs:"Trabajos",crew:"Equipo",sortLatest:"Recientes",sortOldest:"Antiguos",sortAZ:"A – Z",sortPriority:"Prioridad",allProjects:"Todos los proyectos",hiddenTap:n=>`Ocultos (${n}) — toca para gestionar`,addProject:"Agregar proyecto",editProject:"Editar proyecto",projectName:"Nombre del proyecto",projectNamePh:"ej.: Evento TAIFF — Miami",status:"Estado",newStatusOpt:"+ Nuevo estado…",newStatusName:"Nombre del nuevo estado",newStatusPh:"ej.: Esperando al cliente",waLabel:"Enlace de invitación del grupo de WhatsApp (opcional — crea el grupo gratis en WhatsApp y pega su enlace)",saveProject:"Guardar proyecto",cancel:"Cancelar",close:"Cerrar",st_spending:"Gastando",st_working:"Trabajando",st_inprogress:"En progreso",st_finished:"Terminado",progress:"Progreso",done:"Terminado",files:"Archivos",photos:"Fotos",videos:"Videos",audio:"Audio",filesEmpty:"Aún no hay archivos. Agrega el primero arriba.",addPhoto:"Agregar foto",addVideo:"Agregar video",addAudio:"Agregar audio",addPdf:"Agregar PDF",addFile:"Agregar archivo",deleteLbl:"Eliminar",composerPh:"Mensaje a este proyecto...",seenByYou:"Visto por ti",noMessages:"Sin mensajes aún",youPrefix:"Tú: ",photoWord:"Foto",pickTitle:"Elige un proyecto",pickSub:"Todos tus trabajos y sus mensajes viven aquí.<br>No más grupos dispersos.",noMatches:q=>`Sin resultados para &ldquo;${q}&rdquo;.`,clearSearch:"Borrar búsqueda",noProjectsYet:"Aún no hay proyectos. Toca Agregar proyecto.",crewTitle:"Equipo — quién está conectado",crewYou:"Tú — solo tú por ahora. En la versión real, tu equipo entra por invitación.",onNow:"En línea ahora",away:"Ausente",offline:"Desconectado",hiddenTitle:"Proyectos ocultos",unhide:"Mostrar",nothingHidden:"Nada oculto.",today:"Hoy",msgHidden:"Mensaje oculto — toca el ícono del ojo para mostrarlo de nuevo",fileHidden:"Archivo oculto",delMsgConfirm:"¿Eliminar este mensaje?",delProjConfirm:n=>`¿Eliminar "${n}" y todos sus mensajes?`,delForeverConfirm:"¿Eliminar para siempre?",waAlert:"Aún no hay un grupo de WhatsApp vinculado.\n\n1) Crea un grupo para este proyecto dentro de WhatsApp (gratis).\n2) En el grupo: toca el nombre del grupo, luego Invitar mediante enlace, luego Copiar.\n3) Vuelve, toca Editar en este proyecto, pega el enlace y guarda.\n\nDespués, este botón abre el grupo con un toque.",nameRequired:"Dale un nombre al proyecto.",statusNameRequired:"Escribe el nombre del nuevo estado, o elige un estado existente.",sampleName:"Proyecto de Ejemplo",kind_photo:"Foto",kind_video:"Video",kind_audio:"Audio",kind_pdf:"PDF",kind_file:"Archivo",titleWa:"Abrir el grupo de WhatsApp de este proyecto",titleGuest:"Acceso de invitados",titleStar:"Estrella / prioridad",titleEdit:"Editar proyecto",titleHide:"Ocultar proyecto",titleDelete:"Eliminar proyecto",titlePhoto:"Agregar foto",titleSend:"Enviar",hideMsgLbl:"Ocultar o mostrar mensaje",delMsgLbl:"Eliminar mensaje",delFileLbl:"Eliminar archivo",starLbl:"Marcar proyecto",guestAccess:"Acceso de invitados",guestLinkLabel:"Enlace de invitado para este proyecto",copy:"Copiar",copied:"Copiado",guestCanComment:"Los invitados pueden comentar",guestCanUpload:"Los invitados pueden subir archivos",guestViewBtn:"Ver como invitado",guestBanner:"Estás viendo este proyecto como invitado",exit:"Salir",guestsList:"Invitados",guestsEmpty:"Aún no hay invitados. Comparte el enlace y aparecerán aquí.",turnOffLink:"Desactivar enlace",turnOnLink:"Activar enlace",linkOffNote:"El enlace está desactivado. Los invitados no pueden abrir este proyecto.",oldLinkDead:"Al activarlo se crea un enlace NUEVO — el enlace anterior ya no funciona.",guestNamePrompt:"Tu nombre (se muestra con tus mensajes)",guestNamePh:"ej.: Nayara",joinBtn:"Entrar como invitado",guestTag:"Invitado",guestComposerPh:"Escribe como invitado...",removeGuest:"Quitar",guestOffAlert:"Primero activa el enlace de invitado.",t1:"Bienvenido — tócame, te enseño cada botón. Este ÚNICO proyecto de ejemplo muestra cómo funciona todo. No hay nada más cargado: ningún otro proyecto, ningún equipo, nadie. Un comienzo limpio.",t2:"Pruébalo: escribe un mensaje abajo y toca el botón redondo de enviar. Toca la estrella para hacer este proyecto una prioridad, y toca los botones de porcentaje de arriba para mover el progreso. Toca el botón Archivos para agregar documentos, fotos, videos, audios y PDFs — todo sobre el proyecto vive aquí.",t3:"Hazlo tuyo: toca el ícono de lápiz arriba para renombrar este proyecto, vincular su grupo de WhatsApp o crear tu propio estado. Usa el ícono de enlace para dar a un invitado acceso SOLO a este proyecto. Toca el globo arriba para cambiar entre English, Español y Português. Cuando estés listo, toca Agregar proyecto y crea TU primer proyecto real.",
-navHome:"Inicio",navAgenda:"Agenda",navProjects:"Proyectos",navTasks:"Tareas",navTeam:"Equipo",navDocs:"Documentos",myProjects:"Mis proyectos",segMonth:"Mes",segYear:"Año",todayBtn:"Hoy",newTask:"Nueva tarea",addTask:"Agregar tarea",fTaskTitle:"Título de la tarea",fTaskTitlePh:"ej.: Llamar al proveedor",fProject:"Proyecto",fAssignee:"Quién lo hace",fDate:"Fecha",fTime:"Hora",saveTask:"Guardar tarea",tasksWord:"Tareas",tasksCount:n=>n===1?"1 tarea":`${n} tareas`,noTasksDay:"Sin tareas este día.",noTasksProj:"Aún no hay tareas. Agrega la primera abajo.",taskTitleRequired:"Dale un título a la tarea.",monthSummary:(n,p)=>`${n} tareas · ${p} proyectos activos`,pendTitle:"Panel de Pendientes",pendSub:"Visión general de proyectos y responsables",pendProjects:"Proyectos",pendPeople:"Personas",panelWord:"Panel",pendActive:"Pendientes activos",pendOverdue:"Atrasados",pendAvg:"Progreso promedio",perProject:"Por proyecto",perPerson:"Por colaborador",pendOf:n=>n===1?"1 pendiente":`${n} pendientes`,tasksFraction:(x,y)=>`${x} de ${y} tareas`,tasksW:"tareas",overdueW:"atrasadas",thisWeekW:"esta semana",workload:"Carga de trabajo",pendToday:n=>`Pendientes hoy: ${n}`,pendDay:n=>`Pendientes en el día: ${n}`,doneWeek:n=>`Terminadas esta semana: ${n}`,teamTitle:"Equipo — colaboradores",addPerson:"Agregar colaborador",photoBtn:"Foto",namePrompt:"Nombre del colaborador:",editNamePrompt:"Nombre:",addPhotoNow:"¿Agregar una foto para esta persona ahora?",removePersonConfirm:n=>`¿Quitar a ${n} del equipo?`},
+navHome:"Inicio",navAgenda:"Agenda",navProjects:"Proyectos",navTasks:"Tareas",navTeam:"Equipo",navDocs:"Documentos",myProjects:"Mis proyectos",segMonth:"Mes",segYear:"Año",todayBtn:"Hoy",newTask:"Nueva tarea",addTask:"Agregar tarea",fTaskTitle:"Título de la tarea",fTaskTitlePh:"ej.: Llamar al proveedor",fProject:"Proyecto",fAssignee:"Quién lo hace",fDate:"Fecha",fTime:"Hora",saveTask:"Guardar tarea",tasksWord:"Tareas",tasksCount:n=>n===1?"1 tarea":`${n} tareas`,noTasksDay:"Sin tareas este día.",noTasksProj:"Aún no hay tareas. Agrega la primera abajo.",taskTitleRequired:"Dale un título a la tarea.",monthSummary:(n,p)=>`${n} tareas · ${p} proyectos activos`,pendTitle:"Panel de Pendientes",pendSub:"Visión general de proyectos y responsables",pendProjects:"Proyectos",pendPeople:"Personas",panelWord:"Panel",pendActive:"Pendientes activos",pendOverdue:"Atrasados",pendAvg:"Progreso promedio",perProject:"Por proyecto",perPerson:"Por colaborador",pendOf:n=>n===1?"1 pendiente":`${n} pendientes`,tasksFraction:(x,y)=>`${x} de ${y} tareas`,tasksW:"tareas",overdueW:"atrasadas",thisWeekW:"esta semana",workload:"Carga de trabajo",pendToday:n=>`Pendientes hoy: ${n}`,pendDay:n=>`Pendientes en el día: ${n}`,doneWeek:n=>`Terminadas esta semana: ${n}`,teamTitle:"Equipo — colaboradores",addPerson:"Agregar colaborador",photoBtn:"Foto",namePrompt:"Nombre del colaborador:",editNamePrompt:"Nombre:",addPhotoNow:"¿Agregar una foto para esta persona ahora?",removePersonConfirm:n=>`¿Quitar a ${n} del equipo?`,youTag:"Tú",titleLink:"Enlace personal",titleWhats:"Enviar invitación por WhatsApp",inviteTitle:n=>`Invitación para ${n}`,personLinkLabel:"Enlace de acceso personal",sendWhatsApp:"Enviar por WhatsApp",inviteMsg:(n,l)=>`¡Hola ${n}! Tu acceso a Organize AI: ${l} — toca para entrar y ver tus tareas.`,linkOffState:"Este enlace está desactivado.",personNameLbl:"Nombre",personNamePh:"ej.: Nayara",savePerson:"Guardar colaborador",personNameRequired:"Dale un nombre al colaborador.",personCreated:n=>`¡${n} ya está en el equipo! Envía el enlace de acceso ahora:`,doneBtn:"Listo",settingsTitle:"Configuración",setLang:"Idioma",setTheme:"Tema",themeDark:"Oscuro",themeLight:"Claro",setNotif:"Notificaciones",notifEnable:"Activar notificaciones",notifTest:"Enviar notificación de prueba",notifOn:"Las notificaciones están ACTIVADAS en este dispositivo.",notifOff:"Las notificaciones aún no están activadas.",notifDenied:"Las notificaciones fueron bloqueadas en los ajustes del navegador.",notifUnsupported:"Las notificaciones no son compatibles aquí.",notifNote:"En este dispositivo las notificaciones son locales. El push real para todo el equipo — incluso con la app cerrada — llega con la versión sincronizada.",notifTestTitle:"Organize AI",notifTestBody:"Organize AI — notificaciones funcionando",setInstall:"Instalar la app",iosTitle:"iPhone (Safari)",iosStep1:"Toca el botón Compartir",iosStep2:"Toca «Agregar a pantalla de inicio»",iosStep3:"Toca «Agregar» — Organize AI se abre como una app",andTitle:"Android (Chrome)",andStep1:"Toca el menú ⋮",andStep2:"Toca «Instalar app» o «Agregar a pantalla principal»",andStep3:"Confirma — Organize AI se abre como una app"},
 pt:{searchPh:"Buscar projetos e mensagens...",jobs:"Projetos",crew:"Equipe",sortLatest:"Recentes",sortOldest:"Antigos",sortAZ:"A – Z",sortPriority:"Prioridade",allProjects:"Todos os projetos",hiddenTap:n=>`Ocultos (${n}) — toque para gerenciar`,addProject:"Adicionar projeto",editProject:"Editar projeto",projectName:"Nome do projeto",projectNamePh:"ex.: Evento TAIFF — Miami",status:"Status",newStatusOpt:"+ Novo status…",newStatusName:"Nome do novo status",newStatusPh:"ex.: Aguardando o cliente",waLabel:"Link de convite do grupo do WhatsApp (opcional — crie o grupo grátis no WhatsApp e cole o link)",saveProject:"Salvar projeto",cancel:"Cancelar",close:"Fechar",st_spending:"Gastando",st_working:"Trabalhando",st_inprogress:"Em andamento",st_finished:"Concluído",progress:"Progresso",done:"Concluído",files:"Arquivos",photos:"Fotos",videos:"Vídeos",audio:"Áudio",filesEmpty:"Nenhum arquivo ainda. Adicione o primeiro acima.",addPhoto:"Adicionar foto",addVideo:"Adicionar vídeo",addAudio:"Adicionar áudio",addPdf:"Adicionar PDF",addFile:"Adicionar arquivo",deleteLbl:"Excluir",composerPh:"Mensagem para este projeto...",seenByYou:"Visto por você",noMessages:"Sem mensagens ainda",youPrefix:"Você: ",photoWord:"Foto",pickTitle:"Escolha um projeto",pickSub:"Todos os seus projetos e mensagens ficam aqui.<br>Nada de grupos espalhados.",noMatches:q=>`Nenhum resultado para &ldquo;${q}&rdquo;.`,clearSearch:"Limpar busca",noProjectsYet:"Nenhum projeto ainda. Toque em Adicionar projeto.",crewTitle:"Equipe — quem está online",crewYou:"Você — só você por enquanto. Na versão real, sua equipe entra por convite.",onNow:"Online agora",away:"Ausente",offline:"Offline",hiddenTitle:"Projetos ocultos",unhide:"Mostrar",nothingHidden:"Nada oculto.",today:"Hoje",msgHidden:"Mensagem oculta — toque no ícone do olho para mostrar de novo",fileHidden:"Arquivo oculto",delMsgConfirm:"Excluir esta mensagem?",delProjConfirm:n=>`Excluir "${n}" e todas as suas mensagens?`,delForeverConfirm:"Excluir para sempre?",waAlert:"Nenhum grupo do WhatsApp vinculado ainda.\n\n1) Crie um grupo para este projeto dentro do WhatsApp (grátis).\n2) No grupo: toque no nome do grupo, depois em Convidar via link, depois em Copiar.\n3) Volte, toque em Editar neste projeto, cole o link e salve.\n\nDepois, este botão abre o grupo com um toque.",nameRequired:"Dê um nome ao projeto.",statusNameRequired:"Digite o nome do novo status, ou escolha um status existente.",sampleName:"Projeto de Exemplo",kind_photo:"Foto",kind_video:"Vídeo",kind_audio:"Áudio",kind_pdf:"PDF",kind_file:"Arquivo",titleWa:"Abrir o grupo do WhatsApp deste projeto",titleGuest:"Acesso de convidados",titleStar:"Estrela / prioridade",titleEdit:"Editar projeto",titleHide:"Ocultar projeto",titleDelete:"Excluir projeto",titlePhoto:"Adicionar foto",titleSend:"Enviar",hideMsgLbl:"Ocultar ou mostrar mensagem",delMsgLbl:"Excluir mensagem",delFileLbl:"Excluir arquivo",starLbl:"Marcar projeto",guestAccess:"Acesso de convidados",guestLinkLabel:"Link de convidado deste projeto",copy:"Copiar",copied:"Copiado",guestCanComment:"Convidados podem comentar",guestCanUpload:"Convidados podem enviar arquivos",guestViewBtn:"Ver como convidado",guestBanner:"Você está vendo este projeto como convidado",exit:"Sair",guestsList:"Convidados",guestsEmpty:"Nenhum convidado ainda. Compartilhe o link e eles aparecem aqui.",turnOffLink:"Desligar link",turnOnLink:"Ligar link",linkOffNote:"O link está desligado. Convidados não podem abrir este projeto.",oldLinkDead:"Ao ligar, um NOVO link é criado — o link antigo não funciona mais.",guestNamePrompt:"Seu nome (aparece nas suas mensagens)",guestNamePh:"ex.: Nayara",joinBtn:"Entrar como convidado",guestTag:"Convidado",guestComposerPh:"Escreva como convidado...",removeGuest:"Remover",guestOffAlert:"Ligue o link de convidado primeiro.",t1:"Bem-vindo — toque em mim, eu te ensino cada botão. Este ÚNICO projeto de exemplo mostra como tudo funciona. Nada mais está carregado: nenhum outro projeto, nenhuma equipe, ninguém. Um começo limpo.",t2:"Experimente: digite uma mensagem abaixo e toque no botão redondo de enviar. Toque na estrela para tornar este projeto prioridade e toque nos botões de porcentagem acima para mover o progresso. Toque no botão Arquivos para adicionar documentos, fotos, vídeos, áudios e PDFs — tudo sobre o projeto fica aqui dentro.",t3:"Deixe do seu jeito: toque no ícone de lápis no topo para renomear este projeto, vincular o grupo do WhatsApp ou criar seu próprio status. Use o ícone de link para dar a um convidado acesso SOMENTE a este projeto. Toque no globo no topo para trocar entre English, Español e Português. Quando estiver pronto, toque em Adicionar projeto e crie SEU primeiro projeto real.",
-navHome:"Início",navAgenda:"Agenda",navProjects:"Projetos",navTasks:"Tarefas",navTeam:"Equipe",navDocs:"Documentos",myProjects:"Meus projetos",segMonth:"Mês",segYear:"Ano",todayBtn:"Hoje",newTask:"Nova tarefa",addTask:"Adicionar tarefa",fTaskTitle:"Título da tarefa",fTaskTitlePh:"ex.: Ligar para o fornecedor",fProject:"Projeto",fAssignee:"Quem faz",fDate:"Data",fTime:"Hora",saveTask:"Salvar tarefa",tasksWord:"Tarefas",tasksCount:n=>n===1?"1 tarefa":`${n} tarefas`,noTasksDay:"Sem tarefas neste dia.",noTasksProj:"Nenhuma tarefa ainda. Adicione a primeira abaixo.",taskTitleRequired:"Dê um título à tarefa.",monthSummary:(n,p)=>`${n} tarefas · ${p} projetos ativos`,pendTitle:"Painel de Pendências",pendSub:"Visão geral de projetos e responsáveis",pendProjects:"Projetos",pendPeople:"Pessoas",panelWord:"Painel",pendActive:"Pendências ativas",pendOverdue:"Atrasadas",pendAvg:"Progresso médio",perProject:"Por projeto",perPerson:"Por colaborador",pendOf:n=>n===1?"1 pendência":`${n} pendências`,tasksFraction:(x,y)=>`${x} de ${y} tarefas`,tasksW:"tarefas",overdueW:"atrasadas",thisWeekW:"esta semana",workload:"Carga de trabalho",pendToday:n=>`Pendentes hoje: ${n}`,pendDay:n=>`Pendentes no dia: ${n}`,doneWeek:n=>`Concluídas esta semana: ${n}`,teamTitle:"Equipe — colaboradores",addPerson:"Adicionar colaborador",photoBtn:"Foto",namePrompt:"Nome do colaborador:",editNamePrompt:"Nome:",addPhotoNow:"Adicionar uma foto para esta pessoa agora?",removePersonConfirm:n=>`Remover ${n} da equipe?`}
+navHome:"Início",navAgenda:"Agenda",navProjects:"Projetos",navTasks:"Tarefas",navTeam:"Equipe",navDocs:"Documentos",myProjects:"Meus projetos",segMonth:"Mês",segYear:"Ano",todayBtn:"Hoje",newTask:"Nova tarefa",addTask:"Adicionar tarefa",fTaskTitle:"Título da tarefa",fTaskTitlePh:"ex.: Ligar para o fornecedor",fProject:"Projeto",fAssignee:"Quem faz",fDate:"Data",fTime:"Hora",saveTask:"Salvar tarefa",tasksWord:"Tarefas",tasksCount:n=>n===1?"1 tarefa":`${n} tarefas`,noTasksDay:"Sem tarefas neste dia.",noTasksProj:"Nenhuma tarefa ainda. Adicione a primeira abaixo.",taskTitleRequired:"Dê um título à tarefa.",monthSummary:(n,p)=>`${n} tarefas · ${p} projetos ativos`,pendTitle:"Painel de Pendências",pendSub:"Visão geral de projetos e responsáveis",pendProjects:"Projetos",pendPeople:"Pessoas",panelWord:"Painel",pendActive:"Pendências ativas",pendOverdue:"Atrasadas",pendAvg:"Progresso médio",perProject:"Por projeto",perPerson:"Por colaborador",pendOf:n=>n===1?"1 pendência":`${n} pendências`,tasksFraction:(x,y)=>`${x} de ${y} tarefas`,tasksW:"tarefas",overdueW:"atrasadas",thisWeekW:"esta semana",workload:"Carga de trabalho",pendToday:n=>`Pendentes hoje: ${n}`,pendDay:n=>`Pendentes no dia: ${n}`,doneWeek:n=>`Concluídas esta semana: ${n}`,teamTitle:"Equipe — colaboradores",addPerson:"Adicionar colaborador",photoBtn:"Foto",namePrompt:"Nome do colaborador:",editNamePrompt:"Nome:",addPhotoNow:"Adicionar uma foto para esta pessoa agora?",removePersonConfirm:n=>`Remover ${n} da equipe?`,youTag:"Você",titleLink:"Link pessoal",titleWhats:"Enviar convite no WhatsApp",inviteTitle:n=>`Convite de ${n}`,personLinkLabel:"Link de acesso pessoal",sendWhatsApp:"Enviar no WhatsApp",inviteMsg:(n,l)=>`Oi ${n}! Seu acesso ao Organize AI: ${l} — toque para entrar e ver suas tarefas.`,linkOffState:"Este link está desligado.",personNameLbl:"Nome",personNamePh:"ex.: Nayara",savePerson:"Salvar colaborador",personNameRequired:"Dê um nome ao colaborador.",personCreated:n=>`${n} entrou na equipe! Mande o link de acesso agora:`,doneBtn:"Concluir",settingsTitle:"Configurações",setLang:"Idioma",setTheme:"Tema",themeDark:"Escuro",themeLight:"Claro",setNotif:"Notificações",notifEnable:"Ativar notificações",notifTest:"Enviar notificação de teste",notifOn:"Notificações ATIVADAS neste aparelho.",notifOff:"As notificações ainda não estão ativadas.",notifDenied:"As notificações foram bloqueadas nas configurações do navegador.",notifUnsupported:"Notificações não são suportadas aqui.",notifNote:"Neste aparelho as notificações são locais. O push de verdade para toda a equipe — mesmo com o app fechado — chega com a versão sincronizada.",notifTestTitle:"Organize AI",notifTestBody:"Organize AI — notificações funcionando",setInstall:"Instalar o app",iosTitle:"iPhone (Safari)",iosStep1:"Toque no botão Compartilhar",iosStep2:"Toque em “Adicionar à Tela de Início”",iosStep3:"Toque em “Adicionar” — o Organize AI abre como um app",andTitle:"Android (Chrome)",andStep1:"Toque no menu ⋮",andStep2:"Toque em “Instalar app” ou “Adicionar à tela inicial”",andStep3:"Confirme — o Organize AI abre como um app"}
 };
 function tr(k){ const d=T[state&&state.lang]||T.pt; const v=d[k]; return v!==undefined?v:(T.en[k]!==undefined?T.en[k]:k); }
 let guest=null; /* {pid} while in guest mode */
@@ -773,6 +876,8 @@ if(!state.statuses){ state.statuses=seedStatuses; }
 if(!state.lang){ state.lang="pt"; }
 if(!state.tasks){ state.tasks=[]; }
 if(!state.people){ state.people=seedPeople; }
+{ const seenP=new Set(); state.people=(state.people||[]).filter(p=>p&&p.id&&!seenP.has(p.id)&&seenP.add(p.id)); }
+(state.people||[]).forEach(per=>{ if(!per.link||!per.link.token) per.link={token:genToken(),on:true}; if(per.link.on===undefined) per.link.on=true; });
 state.view="home"; /* view is never persisted — the app always boots to Home */
 if(state.calY===undefined){ state.calY=2027; state.calM=0; }
 if(!state.calMode){ state.calMode="month"; }
@@ -1234,16 +1339,30 @@ $("#guestNameInput").addEventListener("keydown",e=>{ if(e.key==="Enter") $("#gue
 
 /* ---------- EQUIPE ---------- */
 let photoFor=null;
+let npPhotoData=null;
+let inviteFor=null;
+function personLink(per){ if(!per.link||!per.link.token) per.link={token:genToken(),on:true}; if(per.link.on===undefined) per.link.on=true; return "https://organizeai.app/m/"+per.link.token; }
+function waInviteURL(per){ return "https://wa.me/?text="+encodeURIComponent(tr("inviteMsg")(per.name,personLink(per))); }
 function openTeam(){ renderTeam(); $("#crewModal").classList.add("open"); }
 $("#crewBtn").addEventListener("click",openTeam);
 function renderTeam(){
   $("#crewTitle").textContent=tr("teamTitle");
   const l=$("#crewList"); l.innerHTML="";
+  const tISO=todayISO();
   (state.people||[]).forEach(per=>{
-    const r=document.createElement("div"); r.className="crewrow";
-    r.innerHTML=`${avtHtml(per,"big")}<span class="nm" data-pname="${per.id}" title="${esc(tr("editNamePrompt"))}">${esc(per.name)}</span>
-      <button class="iconbtn" data-pphoto="${per.id}">${I("camera")} ${esc(tr("photoBtn"))}</button>
-      <button class="iconbtn" data-pdel="${per.id}" aria-label="${esc(tr("titleDelete"))}">${I("trash")}</button>`;
+    const mine=(state.tasks||[]).filter(t=>t.assigneeId===per.id);
+    const open=mine.filter(t=>!t.done);
+    const over=open.filter(t=>t.dateISO<tISO).length;
+    const r=document.createElement("div"); r.className="crewrow2";
+    r.innerHTML=`${avtHtml(per,"cav")}
+      <span class="cmid"><span class="cnm" data-pname="${per.id}" title="${esc(tr("editNamePrompt"))}"><span class="cnmt">${esc(per.name)}</span>${(per.id==="u1"||per.id==="p1")?`<span class="youtag">${esc(tr("youTag"))}</span>`:""}${I("pencil")}</span>
+      <span class="csub">${open.length} ${esc(tr("tasksW"))} · ${over} ${esc(tr("overdueW"))}</span></span>
+      <span class="cacts">
+        <button class="iconbtn" data-pphoto="${per.id}" aria-label="${esc(tr("photoBtn"))}" title="${esc(tr("photoBtn"))}">${I("image")}</button>
+        <button class="iconbtn" data-plink="${per.id}" aria-label="${esc(tr("titleLink"))}" title="${esc(tr("titleLink"))}">${I("link")}</button>
+        <button class="iconbtn wabtn" data-pwa="${per.id}" aria-label="${esc(tr("titleWhats"))}" title="${esc(tr("titleWhats"))}">${I("message")}</button>
+        <button class="iconbtn" data-pdel="${per.id}" aria-label="${esc(tr("titleDelete"))}" title="${esc(tr("titleDelete"))}">${I("trash")}</button>
+      </span>`;
     l.appendChild(r);
   });
 }
@@ -1253,18 +1372,102 @@ $("#crewList").addEventListener("click",e=>{
     const v=prompt(tr("editNamePrompt"),per.name); if(v&&v.trim()){ per.name=v.trim(); save(); renderTeam(); renderMain(); renderHome(); renderPend(); } return; }
   const ph=e.target.closest("[data-pphoto]");
   if(ph){ photoFor=ph.dataset.pphoto; const pp=$("#photoPicker"); pp.value=""; pp.click(); return; }
+  const lk=e.target.closest("[data-plink]");
+  if(lk){ const per=person(lk.dataset.plink); if(per){ inviteFor=per.id; renderInvite(); $("#inviteModal").classList.add("open"); } return; }
+  const wa=e.target.closest("[data-pwa]");
+  if(wa){ const per=person(wa.dataset.pwa); if(!per) return;
+    if(!per.link||per.link.on===false){ inviteFor=per.id; renderInvite(); $("#inviteModal").classList.add("open"); return; }
+    window.open(waInviteURL(per),"_blank"); return; }
   const dl=e.target.closest("[data-pdel]");
   if(dl){ const per=person(dl.dataset.pdel); if(per&&confirm(tr("removePersonConfirm")(per.name))){ state.people=state.people.filter(x=>x.id!==per.id); save(); renderTeam(); renderMain(); renderHome(); renderPend(); } }
 });
-$("#addPersonBtn").addEventListener("click",()=>{
-  const v=prompt(tr("namePrompt")); if(!v||!v.trim()) return;
-  const per={id:"u"+Date.now(),name:v.trim(),photo:null};
-  state.people.push(per); save(); renderTeam(); renderHome(); renderPend();
-  if(confirm(tr("addPhotoNow"))){ photoFor=per.id; const pp=$("#photoPicker"); pp.value=""; pp.click(); }
-});
+
+/* per-person invite link */
+function wireCopy(btnSel,fieldSel){
+  const cb=$(btnSel); if(!cb) return;
+  cb.addEventListener("click",()=>{
+    const f=$(fieldSel); if(!f) return; const txt=f.value;
+    const done=()=>{ const s=cb.querySelector("span"); if(s){ s.textContent=tr("copied"); setTimeout(()=>{ const s2=cb.querySelector("span"); if(s2) s2.textContent=tr("copy"); },1600); } };
+    if(navigator.clipboard&&navigator.clipboard.writeText){ navigator.clipboard.writeText(txt).then(done).catch(()=>{ f.select(); try{document.execCommand("copy");}catch(err){} done(); }); }
+    else{ f.select(); try{document.execCommand("copy");}catch(err){} done(); }
+  });
+}
+function renderInvite(){
+  const per=person(inviteFor); if(!per) return;
+  personLink(per);
+  $("#inviteTitle").textContent=tr("inviteTitle")(per.name);
+  const L=per.link;
+  const linkBlock=L.on
+    ? `<label>${esc(tr("personLinkLabel"))}</label>
+       <div class="linkrow"><input id="iLinkField" readonly value="${esc(personLink(per))}"><button class="copybtn" id="iCopyBtn">${I("copy")} <span>${esc(tr("copy"))}</span></button></div>`
+    : `<label>${esc(tr("personLinkLabel"))}</label>
+       <div class="sheetnote" style="margin-top:0">${I("shield")} ${esc(tr("linkOffState"))}</div>`;
+  $("#inviteBody").innerHTML=`
+    ${linkBlock}
+    ${L.on
+      ? `<button class="big primary" id="iWaBtn" style="background:#22c55e">${I("message")} ${esc(tr("sendWhatsApp"))}</button>
+         <button class="big danger" id="iPowerBtn">${esc(tr("turnOffLink"))}</button>`
+      : `<div class="sheetnote">${esc(tr("oldLinkDead"))}</div>
+         <button class="big primary" id="iPowerBtn">${esc(tr("turnOnLink"))}</button>`}
+  `;
+  wireCopy("#iCopyBtn","#iLinkField");
+  const wb=$("#iWaBtn");
+  if(wb) wb.addEventListener("click",()=>window.open(waInviteURL(per),"_blank"));
+  $("#iPowerBtn").addEventListener("click",()=>{
+    if(L.on){ L.on=false; } else { L.on=true; L.token=genToken(); }
+    save(); renderInvite();
+  });
+}
+
+/* add collaborator — form, then send-the-link success state */
+function npAvtPreview(){
+  const inp=$("#npName");
+  const nm=inp?inp.value.trim():"";
+  const el=$("#npAvt"); if(!el) return;
+  el.innerHTML=avtHtml({name:nm||"?",photo:npPhotoData},"cav");
+}
+function openPersonForm(){
+  npPhotoData=null;
+  $("#personTitle").textContent=tr("addPerson");
+  $("#personBody").innerHTML=`
+    <div class="npavtrow"><span id="npAvt"></span><button class="fadd" id="npPhotoBtn">${I("camera")} <span>${esc(tr("photoBtn"))}</span></button></div>
+    <label>${esc(tr("personNameLbl"))}</label>
+    <input id="npName" placeholder="${esc(tr("personNamePh"))}">`;
+  $("#personFoot").innerHTML=`
+    <button class="big primary" id="npSaveBtn">${esc(tr("savePerson"))}</button>
+    <button class="big ghost" id="npCancelBtn">${esc(tr("cancel"))}</button>`;
+  npAvtPreview();
+  $("#npPhotoBtn").addEventListener("click",()=>{ photoFor="__new"; const pp=$("#photoPicker"); pp.value=""; pp.click(); });
+  $("#npName").addEventListener("input",npAvtPreview);
+  $("#npCancelBtn").addEventListener("click",()=>$("#personModal").classList.remove("open"));
+  $("#npSaveBtn").addEventListener("click",()=>{
+    const nm=$("#npName").value.trim();
+    if(!nm){ alert(tr("personNameRequired")); $("#npName").focus(); return; }
+    const per={id:"u"+Date.now(),name:nm,photo:npPhotoData,link:{token:genToken(),on:true}};
+    state.people.push(per); save(); renderTeam(); renderHome(); renderPend();
+    renderPersonDone(per);
+  });
+  $("#personModal").classList.add("open");
+  setTimeout(()=>{ const i=$("#npName"); if(i) i.focus(); },60);
+}
+function renderPersonDone(per){
+  $("#personTitle").textContent=tr("addPerson");
+  $("#personBody").innerHTML=`
+    <div class="sheetnote" style="margin-top:0;font-size:14px;color:var(--ink)">${I("check-circle")} ${esc(tr("personCreated")(per.name))}</div>
+    <label>${esc(tr("personLinkLabel"))}</label>
+    <div class="linkrow"><input id="npLinkField" readonly value="${esc(personLink(per))}"><button class="copybtn" id="npCopyBtn">${I("copy")} <span>${esc(tr("copy"))}</span></button></div>`;
+  $("#personFoot").innerHTML=`
+    <button class="big primary" id="npWaBtn" style="background:#22c55e">${I("message")} ${esc(tr("sendWhatsApp"))}</button>
+    <button class="big ghost" id="npDoneBtn">${esc(tr("doneBtn"))}</button>`;
+  wireCopy("#npCopyBtn","#npLinkField");
+  $("#npWaBtn").addEventListener("click",()=>window.open(waInviteURL(per),"_blank"));
+  $("#npDoneBtn").addEventListener("click",()=>$("#personModal").classList.remove("open"));
+}
+$("#addPersonBtn").addEventListener("click",openPersonForm);
 $("#photoPicker").addEventListener("change",e=>{
-  const f=e.target.files[0]; const per=person(photoFor); photoFor=null;
-  if(!f||!per) return;
+  const f=e.target.files[0]; const pf=photoFor; photoFor=null;
+  const per=pf&&pf!=="__new"?person(pf):null;
+  if(!f||(!per&&pf!=="__new")) return;
   const rd=new FileReader();
   rd.onload=()=>{
     const img=new Image();
@@ -1273,7 +1476,9 @@ $("#photoPicker").addEventListener("change",e=>{
       const sc=Math.min(1,128/Math.max(img.width,img.height));
       cv.width=Math.max(1,Math.round(img.width*sc)); cv.height=Math.max(1,Math.round(img.height*sc));
       cv.getContext("2d").drawImage(img,0,0,cv.width,cv.height);
-      per.photo=cv.toDataURL("image/jpeg",0.85);
+      const url=cv.toDataURL("image/jpeg",0.85);
+      if(pf==="__new"){ npPhotoData=url; npAvtPreview(); return; }
+      per.photo=url;
       save(); renderTeam(); renderMain(); renderHome(); renderPend();
     };
     img.src=rd.result;
@@ -1334,6 +1539,7 @@ document.querySelectorAll("#rail .railnav").forEach(b=>b.addEventListener("click
   else if(n==="projects"||n==="docs") setView("projects");
   else if(n==="pend") setView("pend");
   else if(n==="team") openTeam();
+  else if(n==="settings") openSettings();
 }));
 document.querySelectorAll("#tabbar button").forEach(b=>b.addEventListener("click",()=>{
   const t=b.dataset.tab;
@@ -1567,7 +1773,7 @@ function applyLang(){
   $("#fWaLbl").textContent=tr("waLabel");
   $("#saveProjBtn").textContent=tr("saveProject");
   document.querySelectorAll("#projModal .closeLbl").forEach(b=>{ if(!b.dataset.lk) b.textContent=tr("cancel"); });
-  document.querySelectorAll("#filesModal .closeLbl, #crewModal .closeLbl, #hiddenModal .closeLbl, #guestModal .closeLbl").forEach(b=>b.textContent=tr("close"));
+  document.querySelectorAll("#filesModal .closeLbl, #crewModal .closeLbl, #hiddenModal .closeLbl, #guestModal .closeLbl, #inviteModal .closeLbl, #settingsModal .closeLbl").forEach(b=>b.textContent=tr("close"));
   document.querySelectorAll("[data-fk]").forEach(s=>{ s.textContent=tr(s.dataset.fk); });
   $("#presG")&&($("#presG").textContent=tr("onNow"));
   $("#hiddenTitle").textContent=tr("hiddenTitle");
@@ -1584,11 +1790,64 @@ document.querySelectorAll("#langMenu button").forEach(b=>b.addEventListener("cli
 /* theme (day / dark) — dark is the default look */
 function applyTheme(){ document.body.dataset.theme=state.theme||"dark"; }
 $("#themeBtn").addEventListener("click",()=>{ state.theme=(document.body.dataset.theme==="dark")?"light":"dark"; save(); applyTheme(); });
+
+/* ---------- SETTINGS ---------- */
+function notifPermState(){
+  if(!("Notification" in window)) return "unsupported";
+  return Notification.permission;
+}
+function renderInstall(){
+  const ua=navigator.userAgent||"";
+  const isIOS=/iphone|ipad|ipod/i.test(ua);
+  const isAnd=/android/i.test(ua);
+  const block=(title,steps)=>`<div class="platlbl">${esc(title)}</div>`+steps.map((s,i)=>`<div class="installstep"><span class="n">${i+1}</span><span class="tx">${esc(s)}</span></div>`).join("");
+  const iosB=block(tr("iosTitle"),[tr("iosStep1"),tr("iosStep2"),tr("iosStep3")]);
+  const andB=block(tr("andTitle"),[tr("andStep1"),tr("andStep2"),tr("andStep3")]);
+  $("#installBody").innerHTML=isAnd&&!isIOS?andB+iosB:iosB+andB;
+}
+function renderSettings(){
+  document.querySelectorAll("#setLangSeg button").forEach(b=>b.classList.toggle("on",b.dataset.slang===state.lang));
+  const dark=(state.theme||"dark")==="dark";
+  $("#setThemeTog").checked=dark;
+  $("#setThemeLbl").textContent=tr(dark?"themeDark":"themeLight");
+  const st=notifPermState();
+  $("#notifState").textContent=tr(st==="granted"?"notifOn":st==="denied"?"notifDenied":st==="unsupported"?"notifUnsupported":"notifOff");
+  $("#notifEnableBtn").style.display=(st==="granted"||st==="unsupported")?"none":"";
+  $("#notifTestBtn").style.display=st==="granted"?"":"none";
+  renderInstall();
+}
+function openSettings(){ renderSettings(); $("#settingsModal").classList.add("open"); }
+$("#settingsBtn").addEventListener("click",openSettings);
+document.querySelectorAll("#setLangSeg button").forEach(b=>b.addEventListener("click",()=>{
+  state.lang=b.dataset.slang; save();
+  applyLang(); renderList(); renderMain(); renderHome(); renderPend(); renderSettings();
+}));
+$("#setThemeTog").addEventListener("change",e=>{
+  state.theme=e.target.checked?"dark":"light"; save(); applyTheme(); renderSettings();
+});
+$("#notifEnableBtn").addEventListener("click",async()=>{
+  if(!("Notification" in window)){ renderSettings(); return; }
+  try{ await Notification.requestPermission(); }catch(e){}
+  renderSettings();
+});
+$("#notifTestBtn").addEventListener("click",()=>{
+  if(("Notification" in window)&&Notification.permission==="granted"){
+    try{ new Notification(tr("notifTestTitle"),{body:tr("notifTestBody"),icon:"icon-192.png"}); }catch(e){}
+  }
+});
 applyTheme();
 
 applyLang();
 setView("home");
 renderList(); renderMain(); renderHome(); renderPend();
+</script>
+<script>
+/* PWA: register the service worker when present (silent fail otherwise) */
+if("serviceWorker" in navigator && /^https?:$/.test(location.protocol)){
+  window.addEventListener("load",function(){
+    try{ navigator.serviceWorker.register("sw.js").catch(function(){}); }catch(e){}
+  });
+}
 </script>
 </body>
 </html>
