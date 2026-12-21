@@ -1,0 +1,482 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>Organize AI — Design A · Neon Glass</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Sora:wght@600;700;800&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --purple:#a855f7; --purple2:#c084fc; --purple-dark:#7e22ce;
+    --bg:#f2efff; --card:rgba(255,255,255,.62); --ink:#241d45; --muted:#6f6a94;
+    --line:rgba(124,58,237,.16); --green:#22c55e; --amber:#f59e0b; --grey:#9ca3af;
+    --gold:#ffd166; --red:#fb4d6d;
+    --grad:linear-gradient(120deg,#a855f7,#22d3ee);
+  }
+  *{box-sizing:border-box; -webkit-tap-highlight-color:transparent}
+  html,body{margin:0;padding:0;height:100%}
+  body{font-family:"Inter",-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;background:radial-gradient(640px 420px at 12% -4%,rgba(168,85,247,.20),transparent 60%),radial-gradient(760px 520px at 104% 104%,rgba(34,211,238,.18),transparent 60%),linear-gradient(160deg,#f4f0ff,#edf7ff);color:var(--ink);display:flex;flex-direction:column;height:100dvh;overflow:hidden}
+  button{font-family:inherit;cursor:pointer;border:none;background:none}
+  input,select,textarea{font-family:inherit}
+
+  /* ---------- TOP BAR ---------- */
+  header{background:var(--grad);color:#fff;padding:10px 14px;display:flex;align-items:center;gap:10px;flex:0 0 auto;z-index:30;box-shadow:0 8px 30px rgba(168,85,247,.35)}
+  header .logo{font-family:"Sora","Inter",sans-serif;font-size:20px;font-weight:800;letter-spacing:.3px;display:flex;align-items:center;gap:8px;white-space:nowrap}
+  header .logo .dot{width:10px;height:10px;border-radius:50%;background:#4ade80;box-shadow:0 0 0 3px rgba(74,222,128,.30),0 0 12px rgba(74,222,128,.8)}
+  header .search{flex:1;display:flex}
+  header .search input{flex:1;border:none;border-radius:999px;padding:9px 14px;font-size:15px;outline:none;min-width:0;background:rgba(255,255,255,.92);color:#241d45}
+  header .search input::placeholder{color:rgba(36,29,69,.45)}
+  header .hbtn{background:rgba(255,255,255,.18);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);color:#fff;border:1px solid rgba(255,255,255,.25);border-radius:999px;padding:8px 11px;font-size:14px;font-weight:600;white-space:nowrap}
+  header .hbtn:active{background:rgba(255,255,255,.32)}
+  #menuBtn{display:none}
+
+  /* ---------- LAYOUT ---------- */
+  #layout{flex:1;display:flex;min-height:0;position:relative}
+
+  /* ---------- LEFT DASHBOARD ---------- */
+  #sidebar{width:320px;max-width:88vw;background:var(--card);backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px);border-right:1px solid var(--line);display:flex;flex-direction:column;flex:0 0 auto;z-index:20}
+  #sortBar{display:flex;gap:6px;padding:10px;border-bottom:1px solid var(--line);flex-wrap:wrap}
+  #sortBar button{flex:1;padding:8px 4px;border-radius:999px;background:rgba(168,85,247,.10);color:var(--purple-dark);font-size:12.5px;font-weight:700;white-space:nowrap}
+  #sortBar button.on{background:var(--grad);color:#fff;box-shadow:0 4px 16px rgba(168,85,247,.40)}
+  #projList{flex:1;overflow-y:auto;-webkit-overflow-scrolling:touch}
+  .proj{display:flex;gap:10px;padding:12px 12px;border-bottom:1px solid var(--line);cursor:pointer;align-items:flex-start;position:relative}
+  .proj:active{background:rgba(168,85,247,.08)}
+  .proj.sel{background:rgba(168,85,247,.14);box-shadow:inset 3px 0 0 #a855f7}
+  .proj .avatar{width:44px;height:44px;border-radius:16px;background:var(--grad);color:#fff;font-weight:800;font-size:17px;display:flex;align-items:center;justify-content:center;flex:0 0 auto;box-shadow:0 4px 14px rgba(168,85,247,.35)}
+  .proj .mid{flex:1;min-width:0}
+  .proj .nm{font-weight:700;font-size:15.5px;display:flex;align-items:center;gap:6px}
+  .proj .pv{color:var(--muted);font-size:13px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;margin-top:2px}
+  .proj .meta{display:flex;flex-direction:column;align-items:flex-end;gap:5px;flex:0 0 auto}
+  .proj .tm{font-size:11.5px;color:var(--muted);white-space:nowrap}
+  .badge{background:var(--red);color:#fff;font-size:11px;font-weight:800;min-width:20px;height:20px;border-radius:999px;display:flex;align-items:center;justify-content:center;padding:0 6px;box-shadow:0 0 10px rgba(251,77,109,.55)}
+  .star{font-size:19px;line-height:1;color:#cfc9e8;padding:2px}
+  .star.on{color:var(--gold);text-shadow:0 0 10px rgba(255,209,102,.65)}
+  .pres{width:9px;height:9px;border-radius:50%;display:inline-block}
+  .pres.g{background:var(--green)} .pres.a{background:var(--amber)} .pres.x{background:var(--grey)}
+  .secttl{padding:10px 12px 4px;font-size:11.5px;font-weight:800;color:var(--muted);letter-spacing:.8px;text-transform:uppercase}
+  #addProjBtn{margin:10px;padding:13px;border-radius:999px;background:var(--grad);color:#fff;font-weight:800;font-size:15px;box-shadow:0 8px 24px rgba(168,85,247,.45)}
+  #sideFoot{padding:8px 12px 12px;color:var(--muted);font-size:11.5px;text-align:center}
+
+  /* ---------- MAIN ---------- */
+  #main{flex:1;display:flex;flex-direction:column;min-width:0;background:transparent}
+  #projHead{background:var(--card);backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px);border-bottom:1px solid var(--line);padding:10px 14px;flex:0 0 auto}
+  #projHead .row1{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+  #projTitle{font-family:"Sora","Inter",sans-serif;font-size:19px;font-weight:800;margin:0;flex:1;min-width:120px}
+  .pill{font-size:12px;font-weight:800;padding:5px 10px;border-radius:999px;color:#fff;white-space:nowrap}
+  .pill.Spending{background:#0ea5e9}.pill.Working{background:var(--amber)}.pill.InProgress{background:linear-gradient(120deg,#a855f7,#22d3ee)}.pill.Finished{background:var(--green)}
+  .iconbtn{font-size:17px;padding:7px 9px;border-radius:12px;background:rgba(168,85,247,.10)}
+  .iconbtn:active{background:rgba(168,85,247,.22)}
+  #moneyRow{display:flex;gap:8px;margin-top:10px}
+  .money{flex:1;background:rgba(255,255,255,.50);border:1px solid var(--line);border-radius:18px;padding:8px 6px;text-align:center}
+  .money .v{font-family:"Sora","Inter",sans-serif;font-weight:800;font-size:16px}
+  .money .l{font-size:10.5px;color:var(--muted);font-weight:700;letter-spacing:.5px;text-transform:uppercase}
+  #progRow{display:flex;align-items:center;gap:6px;margin-top:10px;flex-wrap:wrap}
+  #progRow .plabel{font-size:12.5px;font-weight:700;color:var(--muted)}
+  .pbtn{padding:7px 11px;border-radius:999px;background:rgba(168,85,247,.10);color:var(--purple-dark);font-weight:800;font-size:13px}
+  .pbtn.on{background:var(--grad);color:#fff;box-shadow:0 4px 16px rgba(168,85,247,.40)}
+  #feed{flex:1;overflow-y:auto;-webkit-overflow-scrolling:touch;padding:14px;display:flex;flex-direction:column;gap:10px}
+  .daysep{align-self:center;background:rgba(168,85,247,.14);color:var(--purple-dark);font-size:11.5px;font-weight:700;padding:4px 12px;border-radius:999px}
+  .msg{max-width:82%;padding:10px 13px;border-radius:20px;font-size:15px;line-height:1.4;position:relative;word-wrap:break-word}
+  .msg .who{font-size:11.5px;font-weight:800;margin-bottom:3px}
+  .msg .when{font-size:10.5px;color:var(--muted);margin-top:4px;text-align:right}
+  .msg.them{background:var(--card);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border:1px solid var(--line);align-self:flex-start;border-bottom-left-radius:6px}
+  .msg.me{background:var(--grad);color:#fff;align-self:flex-end;border-bottom-right-radius:6px;box-shadow:0 8px 22px rgba(168,85,247,.35)}
+  .msg.me .when{color:rgba(255,255,255,.78)}
+  .msg .del{position:absolute;top:4px;right:7px;font-size:12px;color:var(--muted);opacity:.55}
+  .msg.photo{background:var(--card);border:1px solid var(--line);padding:8px}
+  .msg.photo .ph{height:110px;border-radius:14px;display:flex;align-items:center;justify-content:center;font-size:34px;color:#fff}
+  .msg.expense{background:#fff7e0;border:1px solid #ffe1a8;align-self:flex-start}
+  .seen{font-size:11px;color:var(--muted);align-self:flex-end;margin-top:-4px}
+  #composer{flex:0 0 auto;background:var(--card);backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px);border-top:1px solid var(--line);padding:9px;display:flex;gap:7px;align-items:center}
+  #composer input{flex:1;border:1.5px solid var(--line);border-radius:999px;padding:11px 15px;font-size:15px;outline:none;min-width:0;background:rgba(255,255,255,.55)}
+  #composer input:focus{border-color:#a855f7;box-shadow:0 0 0 3px rgba(168,85,247,.22)}
+  .cbtn{width:44px;height:44px;border-radius:50%;font-size:19px;display:flex;align-items:center;justify-content:center;flex:0 0 auto;background:rgba(168,85,247,.10)}
+  #sendBtn{background:var(--grad);color:#fff;box-shadow:0 6px 20px rgba(168,85,247,.45)}
+  #emptyMain{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;color:var(--muted);gap:8px;padding:20px;text-align:center}
+
+  /* ---------- MODALS ---------- */
+  .scrim{position:fixed;inset:0;background:rgba(16,8,36,.55);display:none;align-items:flex-end;justify-content:center;z-index:50}
+  .scrim.open{display:flex}
+  .sheet{background:rgba(255,255,255,.94);backdrop-filter:blur(20px);-webkit-backdrop-filter:blur(20px);width:100%;max-width:520px;border-radius:22px 22px 0 0;padding:18px 18px 26px;max-height:88dvh;overflow-y:auto;color:var(--ink)}
+  .sheet h3{font-family:"Sora","Inter",sans-serif;margin:0 0 12px;font-size:18px}
+  .sheet label{font-size:12.5px;font-weight:700;color:var(--muted);display:block;margin:12px 0 5px}
+  .sheet input,.sheet select{width:100%;border:1.5px solid var(--line);border-radius:12px;padding:11px;font-size:15px;outline:none;background:rgba(255,255,255,.7);color:var(--ink)}
+  .sheet .big{width:100%;padding:13px;border-radius:999px;font-weight:800;font-size:15.5px;margin-top:16px}
+  .sheet .primary{background:var(--grad);color:#fff;box-shadow:0 8px 24px rgba(168,85,247,.45)}
+  .sheet .danger{background:#ffe3e9;color:#d61f45}
+  .sheet .ghost{background:rgba(168,85,247,.10);color:var(--ink)}
+  .crewrow{display:flex;align-items:center;gap:10px;padding:9px 2px;border-bottom:1px solid var(--line);font-size:15px}
+  .crewrow .nm{flex:1;font-weight:600}
+  .mocknote{background:#fff7e0;border:1px solid #ffe1a8;border-radius:14px;padding:10px 12px;font-size:13px;margin-top:12px}
+
+  /* ---------- DARK MODE ---------- */
+  body[data-theme="dark"]{
+    --bg:#07070f; --card:rgba(255,255,255,.05); --ink:#f2f1fa; --muted:#9d97c4;
+    --line:rgba(255,255,255,.09); --purple:#c084fc; --purple-dark:#d8b4fe;
+    background:radial-gradient(720px 520px at 8% -6%,rgba(168,85,247,.30),transparent 60%),radial-gradient(820px 620px at 106% 106%,rgba(34,211,238,.22),transparent 60%),#07070f;
+  }
+  body[data-theme="dark"] header .search input{background:rgba(255,255,255,.14);color:#fff}
+  body[data-theme="dark"] header .search input::placeholder{color:rgba(255,255,255,.55)}
+  body[data-theme="dark"] .money{background:rgba(255,255,255,.05)}
+  body[data-theme="dark"] .iconbtn{background:rgba(255,255,255,.07);color:#f2f1fa}
+  body[data-theme="dark"] #sortBar button{background:rgba(255,255,255,.06);color:#cfc9f5}
+  body[data-theme="dark"] #sortBar button.on{background:var(--grad);color:#fff}
+  body[data-theme="dark"] .pbtn{background:rgba(255,255,255,.06);color:#cfc9f5}
+  body[data-theme="dark"] .pbtn.on{background:var(--grad);color:#fff}
+  body[data-theme="dark"] .cbtn{background:rgba(255,255,255,.07);color:#f2f1fa}
+  body[data-theme="dark"] #sendBtn{background:var(--grad);color:#fff}
+  body[data-theme="dark"] .proj.sel{background:rgba(168,85,247,.18)}
+  body[data-theme="dark"] .proj:active{background:rgba(255,255,255,.06)}
+  body[data-theme="dark"] .msg.expense{background:rgba(255,209,102,.10);border-color:rgba(255,209,102,.35)}
+  body[data-theme="dark"] .sheet{background:rgba(18,16,34,.94);color:#f2f1fa}
+  body[data-theme="dark"] .sheet input,body[data-theme="dark"] .sheet select{background:rgba(255,255,255,.06);color:#f2f1fa;border-color:rgba(255,255,255,.12)}
+  body[data-theme="dark"] .sheet .ghost{background:rgba(255,255,255,.08);color:#f2f1fa}
+  body[data-theme="dark"] #composer input{background:rgba(255,255,255,.05);color:#f2f1fa}
+  body[data-theme="dark"] .mocknote{background:rgba(255,209,102,.10);border-color:rgba(255,209,102,.35);color:#f2f1fa}
+  body[data-theme="dark"] .daysep{background:rgba(255,255,255,.08);color:#cfc9f5}
+  body[data-theme="dark"] .msg.photo .ph{opacity:.92}
+
+  @media (max-width:760px){
+    #menuBtn{display:block}
+    #sidebar{position:absolute;top:0;bottom:0;left:0;transform:translateX(-105%);transition:transform .25s ease;box-shadow:4px 0 24px rgba(0,0,0,.15)}
+    #sidebar.open{transform:translateX(0)}
+    #scrimSide{position:absolute;inset:0;background:rgba(20,10,40,.4);display:none;z-index:15}
+    #scrimSide.open{display:block}
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <button class="hbtn" id="menuBtn">☰ Jobs</button>
+  <div class="logo"><span class="dot"></span> Organize AI</div>
+  <div class="search"><input id="searchBox" type="search" placeholder="Search jobs & messages…"></div>
+  <button class="hbtn" id="themeBtn">🌙 Dark</button>
+  <button class="hbtn" id="crewBtn">👥 Crew</button>
+</header>
+
+<div id="layout">
+  <div id="scrimSide"></div>
+
+  <!-- LEFT DASHBOARD -->
+  <aside id="sidebar">
+    <div id="sortBar">
+      <button data-sort="latest" class="on">🕐 Latest</button>
+      <button data-sort="oldest">Oldest</button>
+      <button data-sort="az">A – Z</button>
+      <button data-sort="star">⭐ Priority</button>
+    </div>
+    <div id="projList"></div>
+    <button id="addProjBtn">＋ Add Project</button>
+    <div id="sideFoot">Sample data · plays on this device only</div>
+  </aside>
+
+  <!-- MAIN -->
+  <section id="main">
+    <div id="projHead" style="display:none">
+      <div class="row1">
+        <h1 id="projTitle"></h1>
+        <span class="pill" id="statusPill"></span>
+        <button class="iconbtn" id="waBtn" title="Open this project's WhatsApp group" style="background:#dcfce7">💬</button>
+        <button class="iconbtn" id="starBtn" title="Star / priority">☆</button>
+        <button class="iconbtn" id="editBtn" title="Edit project">✏️</button>
+        <button class="iconbtn" id="hideBtn" title="Hide project">🙈</button>
+        <button class="iconbtn" id="delBtn" title="Delete project">🗑️</button>
+      </div>
+      <div id="moneyRow">
+        <div class="money"><div class="v" id="mBudget">$0</div><div class="l">Budget</div></div>
+        <div class="money"><div class="v" id="mSpent">$0</div><div class="l">Spent</div></div>
+        <div class="money"><div class="v" id="mLeft">$0</div><div class="l">Remaining</div></div>
+      </div>
+      <div id="progRow">
+        <span class="plabel">Progress:</span>
+        <button class="pbtn" data-p="0">0%</button>
+        <button class="pbtn" data-p="25">25%</button>
+        <button class="pbtn" data-p="50">50%</button>
+        <button class="pbtn" data-p="75">75%</button>
+        <button class="pbtn" data-p="100">✓ Done</button>
+      </div>
+    </div>
+
+    <div id="emptyMain">
+      <div style="font-size:44px">👈</div>
+      <div style="font-weight:700;font-size:17px;color:var(--ink)">Pick a project</div>
+      <div>All your jobs and their messages live here.<br>No more WhatsApp.</div>
+    </div>
+
+    <div id="feed" style="display:none"></div>
+
+    <div id="composer" style="display:none">
+      <button class="cbtn" id="photoBtn" title="Add photo">📷</button>
+      <button class="cbtn" id="expBtn" title="Add expense">🧾</button>
+      <input id="msgInput" type="text" placeholder="Message this project…">
+      <button class="cbtn" id="sendBtn" title="Send">➤</button>
+    </div>
+  </section>
+</div>
+
+<!-- ADD / EDIT PROJECT -->
+<div class="scrim" id="projModal"><div class="sheet">
+  <h3 id="projModalTitle">Add Project</h3>
+  <label>Project name</label>
+  <input id="fName" placeholder="e.g. TAIFF Event — Miami">
+  <label>Status</label>
+  <select id="fStatus">
+    <option value="Spending">💸 Spending</option>
+    <option value="Working">🔨 Working</option>
+    <option value="InProgress" selected>🚧 In Progress</option>
+    <option value="Finished">✅ Finished</option>
+  </select>
+  <label>WhatsApp group invite link (optional — create the group free inside WhatsApp, paste its invite link)</label>
+  <input id="fWa" placeholder="https://chat.whatsapp.com/…">
+  <label>Budget ($)</label>
+  <input id="fBudget" type="number" inputmode="decimal" placeholder="5000">
+  <label>Already spent ($)</label>
+  <input id="fSpent" type="number" inputmode="decimal" placeholder="0">
+  <button class="big primary" id="saveProjBtn">Save Project</button>
+  <button class="big ghost" data-close>Cancel</button>
+  <div class="mocknote">🧪 <b>Mockup:</b> everything saves on THIS device only (your phone remembers it). Nothing is sent, charged or shared yet — the real team version comes later.</div>
+</div></div>
+
+<!-- CREW -->
+<div class="scrim" id="crewModal"><div class="sheet">
+  <h3>👥 Crew — who's on</h3>
+  <div id="crewList"></div>
+  <div class="mocknote">🟢 Green = on now · 🟡 Away · ⚪ Offline. In the real version, each person joins by email invite.</div>
+  <button class="big ghost" data-close>Close</button>
+</div></div>
+
+<!-- HIDDEN PROJECTS -->
+<div class="scrim" id="hiddenModal"><div class="sheet">
+  <h3>🙈 Hidden projects</h3>
+  <div id="hiddenList"></div>
+  <button class="big ghost" data-close>Close</button>
+</div></div>
+
+<script>
+const $=s=>document.querySelector(s);
+const KEY="organizeai_mock_v2_clean";
+const PHOTOS=["linear-gradient(135deg,#8b5cf6,#ec4899)","linear-gradient(135deg,#0ea5e9,#22c55e)","linear-gradient(135deg,#f59e0b,#ef4444)","linear-gradient(135deg,#06b6d4,#6d28d9)"];
+let seed=[
+ {id:"sample",name:"⭐ Sample Project — tap me!",status:"InProgress",budget:1000,spent:0,progress:25,star:false,hidden:false,updated:Date.now()-5*60000,
+  msgs:[
+   {who:"Organize AI",me:false,text:"👋 Welcome! This ONE sample project shows you how everything works. Nothing else is loaded — no projects, no crew, nobody. Clean start.",t:Date.now()-5*60000},
+   {who:"Organize AI",me:false,text:"Try it: type a message below and tap ➤. Tap 📷 for a photo, 🧾 to add an expense (watch Spent change), tap the ⭐ to make this project a priority, and tap the % buttons to move progress.",t:Date.now()-4*60000},
+   {who:"Organize AI",me:false,text:"When you're ready: tap ＋ Add Project (left side, or ☰ Jobs on your phone) and create YOUR first real project. You can delete this sample anytime with the 🗑️ button up top.",t:Date.now()-3*60000}
+  ],unread:0}
+];
+let crew=[
+ {name:"You — just you for now. In the real version, your crew joins by invite.",pres:"g"}
+];
+let state;
+try{ state=JSON.parse(localStorage.getItem(KEY))||null; }catch(e){ state=null; }
+if(!state||!state.projects){ state={projects:seed,sort:"latest",sel:null}; save(); }
+function save(){ localStorage.setItem(KEY,JSON.stringify(state)); }
+function proj(){ return state.projects.find(p=>p.id===state.sel); }
+function fmtT(t){ const d=new Date(t); const today=new Date().toDateString()===d.toDateString();
+  return today? d.toLocaleTimeString([], {hour:"numeric",minute:"2-digit"}) : d.toLocaleDateString([], {month:"short",day:"numeric"}); }
+function money(n){ return "$"+Number(n||0).toLocaleString(); }
+function initials(n){ return n.trim().split(/\s+/).slice(0,2).map(w=>w[0]).join("").toUpperCase(); }
+function esc(s){ return String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c])); }
+
+/* ---------- SIDEBAR ---------- */
+function sorted(list){
+  const q=($("#searchBox").value||"").toLowerCase();
+  let l=list.filter(p=>!q || p.name.toLowerCase().includes(q) || p.msgs.some(m=>(m.text||"").toLowerCase().includes(q)));
+  if(state.sort==="az") l.sort((a,b)=>a.name.localeCompare(b.name));
+  else if(state.sort==="oldest") l.sort((a,b)=>a.updated-b.updated);
+  else if(state.sort==="star") l.sort((a,b)=>(b.star-a.star)||(b.updated-a.updated));
+  else l.sort((a,b)=>b.updated-a.updated);
+  return l;
+}
+function renderList(){
+  const wrap=$("#projList"); wrap.innerHTML="";
+  const vis=sorted(state.projects.filter(p=>!p.hidden));
+  const starred=vis.filter(p=>p.star), rest=vis.filter(p=>!p.star);
+  const addGroup=(title,items)=>{
+    if(!items.length) return;
+    if(title){ const h=document.createElement("div"); h.className="secttl"; h.textContent=title; wrap.appendChild(h); }
+    items.forEach(p=>{
+      const last=p.msgs[p.msgs.length-1];
+      const el=document.createElement("div");
+      el.className="proj"+(state.sel===p.id?" sel":"");
+      el.innerHTML=`<div class="avatar">${esc(initials(p.name))}</div>
+        <div class="mid"><div class="nm">${esc(p.name)}</div>
+        <div class="pv">${last?esc((last.who==="You"?"You: ":"")+ (last.photo!==undefined?"📷 Photo":last.expense?("🧾 Expense "+money(last.expense)):last.text)):"No messages yet"}</div></div>
+        <div class="meta"><span class="tm">${fmtT(p.updated)}</span>
+        <span style="display:flex;gap:6px;align-items:center">
+        <button class="star ${p.star?"on":""}" data-star="${p.id}">${p.star?"★":"☆"}</button>
+        ${p.unread?`<span class="badge">${p.unread}</span>`:""}</span></div>`;
+      el.addEventListener("click",e=>{ if(e.target.dataset.star) return; selectProj(p.id); });
+      wrap.appendChild(el);
+    });
+  };
+  if(state.sort==="star"){ addGroup("⭐ Priority",starred); addGroup("All projects",rest); }
+  else addGroup("",vis);
+  const hid=state.projects.filter(p=>p.hidden);
+  if(hid.length){
+    const b=document.createElement("div"); b.className="secttl"; b.style.cursor="pointer";
+    b.textContent=`🙈 Hidden (${hid.length}) — tap to manage`;
+    b.addEventListener("click",openHidden); wrap.appendChild(b);
+  }
+  if(!vis.length){ wrap.innerHTML='<div style="padding:18px;color:var(--muted);font-size:14px">No projects match. Tap ＋ Add Project.</div>'; }
+}
+
+/* ---------- MAIN ---------- */
+function selectProj(id){
+  state.sel=id; const p=proj(); if(p) p.unread=0; save();
+  renderList(); renderMain();
+  $("#sidebar").classList.remove("open"); $("#scrimSide").classList.remove("open");
+}
+function renderMain(){
+  const p=proj();
+  const has=!!p;
+  $("#projHead").style.display=has?"block":"none";
+  $("#feed").style.display=has?"flex":"none";
+  $("#composer").style.display=has?"flex":"none";
+  $("#emptyMain").style.display=has?"none":"flex";
+  if(!has) return;
+  $("#projTitle").textContent=p.name;
+  const pill=$("#statusPill"); pill.textContent={"Spending":"💸 Spending","Working":"🔨 Working","InProgress":"🚧 In Progress","Finished":"✅ Finished"}[p.status];
+  pill.className="pill "+p.status;
+  $("#starBtn").textContent=p.star?"⭐":"☆";
+  $("#mBudget").textContent=money(p.budget);
+  $("#mSpent").textContent=money(p.spent);
+  $("#mLeft").textContent=money((p.budget||0)-(p.spent||0));
+  document.querySelectorAll(".pbtn").forEach(b=>b.classList.toggle("on",+b.dataset.p===p.progress));
+  const feed=$("#feed"); feed.innerHTML="";
+  let lastDay="";
+  p.msgs.forEach((m,i)=>{
+    const day=new Date(m.t).toDateString();
+    if(day!==lastDay){ lastDay=day; const s=document.createElement("div"); s.className="daysep";
+      s.textContent=new Date(m.t).toLocaleDateString([], {weekday:"short",month:"short",day:"numeric"}); feed.appendChild(s); }
+    const el=document.createElement("div");
+    if(m.photo!==undefined){
+      el.className="msg photo "+(m.me?"me":"them");
+      el.innerHTML=`<div class="ph" style="background:${PHOTOS[m.photo%PHOTOS.length]}">📷</div>
+        <div style="font-size:13px;margin-top:5px;color:var(--ink)">${esc(m.text||"Photo")}</div>
+        <div class="when">${fmtT(m.t)}</div><button class="del" data-del="${i}">✕</button>`;
+    } else if(m.expense){
+      el.className="msg expense";
+      el.innerHTML=`<div class="who">🧾 Expense</div><div style="font-weight:800;font-size:17px">${money(m.expense)}</div>
+        <div>${esc(m.text||"")}</div><div class="when">${fmtT(m.t)}</div><button class="del" data-del="${i}">✕</button>`;
+    } else {
+      el.className="msg "+(m.me?"me":"them");
+      if(m.hidden) el.style.opacity=".45";
+      el.innerHTML=`${m.me?"":`<div class="who" style="color:var(--purple)">${esc(m.who)}</div>`}
+        <div>${m.hidden?"🙈 Message hidden — tap 👁 to show it again":esc(m.text)}</div><div class="when">${fmtT(m.t)} ${m.me?"✓✓":""}</div><button class="del" style="right:26px" data-hide="${i}" title="Hide / show message">${m.hidden?"👁":"🙈"}</button><button class="del" data-del="${i}">✕</button>`;
+    }
+    feed.appendChild(el);
+  });
+  const seen=document.createElement("div"); seen.className="seen";
+  seen.textContent="Seen by you ✓"; feed.appendChild(seen);
+  feed.scrollTop=feed.scrollHeight;
+}
+
+/* ---------- ACTIONS ---------- */
+function pushMsg(m){ const p=proj(); if(!p) return; p.msgs.push(m); p.updated=Date.now(); save(); renderList(); renderMain(); }
+$("#sendBtn").addEventListener("click",sendMsg);
+$("#msgInput").addEventListener("keydown",e=>{ if(e.key==="Enter") sendMsg(); });
+function sendMsg(){ const v=$("#msgInput").value.trim(); if(!v) return; $("#msgInput").value=""; pushMsg({who:"You",me:true,text:v,t:Date.now()}); }
+$("#photoBtn").addEventListener("click",()=>{ const p=proj(); if(p) pushMsg({who:"You",me:true,photo:p.msgs.length,text:"Photo — tap to replace in real version",t:Date.now()}); });
+$("#expBtn").addEventListener("click",()=>{
+  const amt=prompt("Expense amount ($):"); if(amt===null) return;
+  const n=parseFloat(amt); if(isNaN(n)) return;
+  const note=prompt("What was it for?")||"Expense";
+  const p=proj(); p.spent=(+p.spent||0)+n; pushMsg({who:"You",me:true,expense:n,text:note,t:Date.now()});
+});
+$("#feed").addEventListener("click",e=>{
+  const h=e.target.dataset.hide;
+  if(h!==undefined){ const p=proj(); p.msgs[+h].hidden=!p.msgs[+h].hidden; save(); renderMain(); return; }
+  const i=e.target.dataset.del; if(i===undefined) return;
+  if(confirm("Delete this message?")){ const p=proj(); p.msgs.splice(+i,1); save(); renderList(); renderMain(); }
+});
+document.querySelectorAll(".pbtn").forEach(b=>b.addEventListener("click",()=>{
+  const p=proj(); if(!p) return; p.progress=+b.dataset.p;
+  if(p.progress===100) p.status="Finished";
+  save(); renderMain();
+}));
+$("#waBtn").addEventListener("click",()=>{ const p=proj(); if(!p) return;
+  if(p.wa){ window.open(p.wa,"_blank"); }
+  else{ alert("No WhatsApp group linked yet.\n\n1) Create a group for this project inside WhatsApp (free).\n2) In the group: tap the group name → Invite via link → Copy.\n3) Come back, tap ✏️ Edit on this project, paste the link, Save.\nThen this 💬 button opens the group in one tap."); }
+});
+$("#starBtn").addEventListener("click",()=>{ const p=proj(); if(p){ p.star=!p.star; save(); renderList(); renderMain(); } });
+$("#hideBtn").addEventListener("click",()=>{ const p=proj(); if(p){ p.hidden=true; state.sel=null; save(); renderList(); renderMain(); } });
+$("#delBtn").addEventListener("click",()=>{ const p=proj(); if(p&&confirm(`Delete "${p.name}" and all its messages?`)){ state.projects=state.projects.filter(x=>x.id!==p.id); state.sel=null; save(); renderList(); renderMain(); } });
+
+/* project form */
+let editing=null;
+function openProjForm(p){
+  editing=p?p.id:null;
+  $("#projModalTitle").textContent=p?"Edit Project":"Add Project";
+  $("#fName").value=p?p.name:""; $("#fStatus").value=p?p.status:"InProgress";
+  $("#fWa").value=p?(p.wa||""):"";
+  $("#fBudget").value=p?p.budget:""; $("#fSpent").value=p?p.spent:"";
+  $("#projModal").classList.add("open");
+}
+$("#addProjBtn").addEventListener("click",()=>openProjForm(null));
+$("#editBtn").addEventListener("click",()=>openProjForm(proj()));
+$("#saveProjBtn").addEventListener("click",()=>{
+  const name=$("#fName").value.trim(); if(!name){ alert("Give the project a name."); return; }
+  const data={name,status:$("#fStatus").value,wa:$("#fWa").value.trim(),budget:parseFloat($("#fBudget").value)||0,spent:parseFloat($("#fSpent").value)||0};
+  if(editing){ Object.assign(proj(),data,{updated:Date.now()}); }
+  else{ const np={id:"p"+Date.now(),...data,progress:0,star:false,hidden:false,updated:Date.now(),msgs:[],unread:0}; state.projects.push(np); state.sel=np.id; }
+  save(); $("#projModal").classList.remove("open"); renderList(); renderMain();
+});
+
+/* hidden manager */
+function openHidden(){
+  const l=$("#hiddenList"); l.innerHTML="";
+  state.projects.filter(p=>p.hidden).forEach(p=>{
+    const r=document.createElement("div"); r.className="crewrow";
+    r.innerHTML=`<span class="nm">${esc(p.name)}</span>
+      <button class="iconbtn" data-unhide="${p.id}">👁 Unhide</button>
+      <button class="iconbtn" data-hdel="${p.id}">🗑</button>`;
+    l.appendChild(r);
+  });
+  if(!l.children.length) l.innerHTML='<div style="color:var(--muted)">Nothing hidden.</div>';
+  $("#hiddenModal").classList.add("open");
+}
+$("#hiddenList").addEventListener("click",e=>{
+  const u=e.target.dataset.unhide, d=e.target.dataset.hdel;
+  if(u){ state.projects.find(p=>p.id===u).hidden=false; save(); openHidden(); renderList(); }
+  if(d&&confirm("Delete forever?")){ state.projects=state.projects.filter(p=>p.id!==d); save(); openHidden(); renderList(); renderMain(); }
+});
+
+/* crew */
+$("#crewBtn").addEventListener("click",()=>{
+  const l=$("#crewList"); l.innerHTML="";
+  crew.forEach(c=>{ const r=document.createElement("div"); r.className="crewrow";
+    r.innerHTML=`<span class="pres ${c.pres}"></span><span class="nm">${esc(c.name)}</span><span style="color:var(--muted);font-size:12.5px">${c.pres==="g"?"On now":c.pres==="a"?"Away":"Offline"}</span>`;
+    l.appendChild(r); });
+  $("#crewModal").classList.add("open");
+});
+
+/* sort + search + misc */
+document.querySelectorAll("#sortBar button").forEach(b=>b.addEventListener("click",()=>{
+  state.sort=b.dataset.sort; save();
+  document.querySelectorAll("#sortBar button").forEach(x=>x.classList.toggle("on",x===b));
+  renderList();
+}));
+document.querySelectorAll("#sortBar button").forEach(x=>x.classList.toggle("on",x.dataset.sort===state.sort));
+$("#searchBox").addEventListener("input",renderList);
+document.querySelectorAll("[data-close]").forEach(b=>b.addEventListener("click",()=>b.closest(".scrim").classList.remove("open")));
+document.querySelectorAll(".scrim").forEach(s=>s.addEventListener("click",e=>{ if(e.target===s) s.classList.remove("open"); }));
+$("#menuBtn").addEventListener("click",()=>{ $("#sidebar").classList.add("open"); $("#scrimSide").classList.add("open"); });
+$("#scrimSide").addEventListener("click",()=>{ $("#sidebar").classList.remove("open"); $("#scrimSide").classList.remove("open"); });
+$("#projList").addEventListener("click",e=>{
+  const id=e.target.dataset.star; if(!id) return;
+  const p=state.projects.find(x=>x.id===id); if(p){ p.star=!p.star; save(); renderList(); renderMain(); }
+});
+
+/* theme (day / dark) */
+function applyTheme(){ document.body.dataset.theme=state.theme||"light"; $("#themeBtn").textContent=(state.theme==="dark")?"☀️ Day":"🌙 Dark"; }
+$("#themeBtn").addEventListener("click",()=>{ state.theme=(state.theme==="dark")?"light":"dark"; save(); applyTheme(); });
+applyTheme();
+
+renderList(); renderMain();
+</script>
+</body>
+</html>
