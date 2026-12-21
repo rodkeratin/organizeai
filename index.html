@@ -146,6 +146,7 @@
       <div class="row1">
         <h1 id="projTitle"></h1>
         <span class="pill" id="statusPill"></span>
+        <button class="iconbtn" id="waBtn" title="Open this project's WhatsApp group" style="background:#dcfce7">💬</button>
         <button class="iconbtn" id="starBtn" title="Star / priority">☆</button>
         <button class="iconbtn" id="editBtn" title="Edit project">✏️</button>
         <button class="iconbtn" id="hideBtn" title="Hide project">🙈</button>
@@ -195,6 +196,8 @@
     <option value="InProgress" selected>🚧 In Progress</option>
     <option value="Finished">✅ Finished</option>
   </select>
+  <label>WhatsApp group invite link (optional — create the group free inside WhatsApp, paste its invite link)</label>
+  <input id="fWa" placeholder="https://chat.whatsapp.com/…">
   <label>Budget ($)</label>
   <input id="fBudget" type="number" inputmode="decimal" placeholder="5000">
   <label>Already spent ($)</label>
@@ -379,6 +382,10 @@ document.querySelectorAll(".pbtn").forEach(b=>b.addEventListener("click",()=>{
   if(p.progress===100) p.status="Finished";
   save(); renderMain();
 }));
+$("#waBtn").addEventListener("click",()=>{ const p=proj(); if(!p) return;
+  if(p.wa){ window.open(p.wa,"_blank"); }
+  else{ alert("No WhatsApp group linked yet.\n\n1) Create a group for this project inside WhatsApp (free).\n2) In the group: tap the group name → Invite via link → Copy.\n3) Come back, tap ✏️ Edit on this project, paste the link, Save.\nThen this 💬 button opens the group in one tap."); }
+});
 $("#starBtn").addEventListener("click",()=>{ const p=proj(); if(p){ p.star=!p.star; save(); renderList(); renderMain(); } });
 $("#hideBtn").addEventListener("click",()=>{ const p=proj(); if(p){ p.hidden=true; state.sel=null; save(); renderList(); renderMain(); } });
 $("#delBtn").addEventListener("click",()=>{ const p=proj(); if(p&&confirm(`Delete "${p.name}" and all its messages?`)){ state.projects=state.projects.filter(x=>x.id!==p.id); state.sel=null; save(); renderList(); renderMain(); } });
@@ -389,6 +396,7 @@ function openProjForm(p){
   editing=p?p.id:null;
   $("#projModalTitle").textContent=p?"Edit Project":"Add Project";
   $("#fName").value=p?p.name:""; $("#fStatus").value=p?p.status:"InProgress";
+  $("#fWa").value=p?(p.wa||""):"";
   $("#fBudget").value=p?p.budget:""; $("#fSpent").value=p?p.spent:"";
   $("#projModal").classList.add("open");
 }
@@ -396,7 +404,7 @@ $("#addProjBtn").addEventListener("click",()=>openProjForm(null));
 $("#editBtn").addEventListener("click",()=>openProjForm(proj()));
 $("#saveProjBtn").addEventListener("click",()=>{
   const name=$("#fName").value.trim(); if(!name){ alert("Give the project a name."); return; }
-  const data={name,status:$("#fStatus").value,budget:parseFloat($("#fBudget").value)||0,spent:parseFloat($("#fSpent").value)||0};
+  const data={name,status:$("#fStatus").value,wa:$("#fWa").value.trim(),budget:parseFloat($("#fBudget").value)||0,spent:parseFloat($("#fSpent").value)||0};
   if(editing){ Object.assign(proj(),data,{updated:Date.now()}); }
   else{ const np={id:"p"+Date.now(),...data,progress:0,star:false,hidden:false,updated:Date.now(),msgs:[],unread:0}; state.projects.push(np); state.sel=np.id; }
   save(); $("#projModal").classList.remove("open"); renderList(); renderMain();
