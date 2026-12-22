@@ -4267,7 +4267,7 @@ function touchPresence(){ const me=(typeof myPerson==="function")?myPerson():nul
 function renderOwnerNav(){ const ro=$("#railOwner"); if(ro) ro.style.display=isOwner()?"":"none"; const os=$("#ownerSetSect"); if(os) os.style.display=isOwner()?"":"none"; }
 function showPaused(){ const ps=$("#pausedScreen"); if(ps) ps.classList.add("show"); }
 function hidePaused(){ const ps=$("#pausedScreen"); if(ps) ps.classList.remove("show"); }
-$("#pausedWaBtn").addEventListener("click",()=>{ const o=ownerPerson(); const num=((o&&o.phone)||(state.settings&&state.settings.waNumber)||"").replace(/\D/g,""); if(num) window.open("https://wa.me/"+num,"_blank"); });
+$("#pausedWaBtn").addEventListener("click",()=>{ const o=ownerPerson(); const num=((o&&o.phone)||(state.settings&&state.settings.waNumber)||"").replace(/\D/g,""); const lang=(state.settings&&state.settings.lang)||"pt"; const msgs={pt:"Oi! Meu acesso ao ZapTeam foi pausado. Pode reativar, por favor?",es:"Hola! Mi acceso a ZapTeam fue pausado. ¿Puedes reactivarlo, por favor?",en:"Hi! My ZapTeam access was paused. Can you turn it back on, please?"}; const url=(num?("https://wa.me/"+num):"https://wa.me/")+"?text="+encodeURIComponent(msgs[lang]||msgs.pt); try{ location.href=url; }catch(e){ window.open(url,"_blank"); } });
 
 function renderOwner(){
   const wp=$("#ownerPeople"); if(!wp) return;
