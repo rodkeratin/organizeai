@@ -6198,6 +6198,13 @@ window.exitGuestView=exitGuestView;
 .a28cstrip .a28cbtns{display:flex;gap:8px}
 .a28cbtn{flex:1 1 0;display:inline-flex;align-items:center;justify-content:center;gap:6px;font-size:13.5px;font-weight:600;padding:9px 12px;border-radius:999px;border:1px solid var(--line);background:var(--panel2);color:var(--ink);cursor:pointer;pointer-events:auto;position:relative;z-index:3}
 .a28cbtn.danger{background:rgba(251,77,109,.16);border-color:rgba(251,77,109,.55);color:#fb4d6d}
+
+  /* ===== UNIVERSAL FIT LOCK — Rodrigo 2026-12-23 (applied to ZapTeam) ===== */
+  html,body{width:100%;max-width:100%}
+  img,video,canvas,svg{max-width:100%}
+  input,select,textarea{max-width:100%;font-size:16px}
+  @media (min-width:700px){ .sheet{width:min(520px,44vw)} }
+  @media (horizontal-viewport-segments:2){ #homeWrap{display:grid;grid-template-columns:env(viewport-segment-width 0 0) 1fr} }
 </style>
 <script>
 /* ================= A28: DELETE PERSON (in-page confirm) + SAVE/UNDO HARDENING ================= */
