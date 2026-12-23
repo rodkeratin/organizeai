@@ -6924,6 +6924,7 @@ async function r1Hydrate(opts){
   try{ _r1OrigSave(); }catch(e){}
   applyGuestUI();
   if(r1Suspended){ hideLogin(); showPaused(); return; }
+  hidePaused();
   afterLogin();
   try{ renderCoChip(); }catch(e){}
   r1Subscribe();
