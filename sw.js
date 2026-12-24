@@ -1,5 +1,5 @@
 /* Organize AI — service worker (app shell cache + push hooks) */
-const CACHE = "organizeai-v27";
+const CACHE = "organizeai-v28";
 const SHELL = [
   "design-a28.html",
   "manifest.webmanifest",
@@ -27,10 +27,16 @@ self.addEventListener("activate", (event) => {
 
 self.addEventListener("fetch", (event) => {
   if (event.request.method !== "GET") return;
-  event.respondWith(
-    caches.match(event.request, { ignoreSearch: true }).then((hit) => {
-      if (hit && hit.ok) return hit;
-      return fetch(event.request)
+  const url = new URL(event.request.url);
+  /* NEVER intercept cross-origin requests — API calls (Supabase etc.) must
+     always hit the network. (The old handler cached API GETs and matched
+     them ignoring the query string, which poisoned the real app's data.) */
+  if (url.origin !== self.location.origin) return;
+  const isDoc = event.request.mode === "navigate" || url.pathname.endsWith(".html");
+  if (isDoc) {
+    /* documents: network-first so new versions land immediately */
+    event.respondWith(
+      fetch(event.request)
         .then((res) => {
           if (res.ok) {
             const copy = res.clone();
@@ -38,7 +44,21 @@ self.addEventListener("fetch", (event) => {
           }
           return res;
         })
-        .catch(() => caches.match("design-a28.html").then((shell) => (shell && shell.ok) ? shell : Response.error()));
+        .catch(() => caches.match(event.request).then((hit) => (hit && hit.ok) ? hit : caches.match("design-a28.html")))
+    );
+    return;
+  }
+  /* static assets: cache-first, exact URL (query string counts) */
+  event.respondWith(
+    caches.match(event.request).then((hit) => {
+      if (hit && hit.ok) return hit;
+      return fetch(event.request).then((res) => {
+        if (res.ok) {
+          const copy = res.clone();
+          caches.open(CACHE).then((cache) => cache.put(event.request, copy)).catch(() => {});
+        }
+        return res;
+      });
     })
   );
 });
