@@ -6988,12 +6988,13 @@ async function r1OnSession(session){
       await sb.from("profiles").update(upd).eq("id", r1User.id);
       r1PendingProfile=null;
     }
-    if(r1JoinRaw){ await r1Redeem(r1JoinRaw); r1JoinRaw=null; try{ sessionStorage.removeItem("r1Join"); }catch(e){} history.replaceState(null,"",cleanUrl()); }
+    if(r1JoinRaw){ try{ await r1Redeem(r1JoinRaw); }catch(e){ var mm=await sb.from("company_members").select("company_id").eq("user_id", r1User.id); if(!(mm.data&&mm.data.length)) throw e; } r1JoinRaw=null; try{ sessionStorage.removeItem("r1Join"); }catch(e){} history.replaceState(null,"",cleanUrl()); }
     var memRes=await sb.from("company_members").select("company_id").eq("user_id", r1User.id);
     var mems=memRes.data||[];
     if(!mems.length) await r1Seed();
     await r1Hydrate();
   }catch(e){
+    window.__r1LastErr=(e&&e.message)||"err";
     r1Booted=false;
     r1Toast(tr("r1LoadError"));
     showLogin();
@@ -7030,8 +7031,26 @@ if(typeof gateCheck==="function"){
   var _r1Gate=gateCheck;
   gateCheck=function(){
     _r1Gate();
+    r1GateNote("gate");
     if(r1Ready){ if(r1Suspended){ showPaused(); } else { hidePaused(); } }
   };
+}
+
+/* ---------- gate diagnostics (reason printed on the paused screen) ---------- */
+window.__r1GateWhy="";
+function r1GateNote(fn){
+  try{
+    var me=(typeof myPerson==="function")?myPerson():null;
+    var roles="-"; try{ var mp=(state.people||[]).find(function(x){ return x.id===(r1User&&r1User.id); }); if(mp&&mp.__roles) roles=Object.values(mp.__roles).join(","); }catch(e){}
+    window.__r1GateWhy=fn+" ready="+r1Ready+" susp="+r1Suspended+" meAcc="+(me?String(me.access):"null")+" roles="+roles+" err="+(window.__r1LastErr||"-");
+    var ps=$("#pausedScreen");
+    if(ps){ var d=$("#r1GateDbg"); if(!d){ d=document.createElement("div"); d.id="r1GateDbg"; d.style.cssText="position:absolute;bottom:8px;left:8px;right:8px;font-size:10px;opacity:.6;text-align:center"; ps.appendChild(d); } d.textContent=window.__r1GateWhy; }
+  }catch(e){}
+}
+if(typeof showPaused==="function"){
+  var _r1SP=showPaused, _r1HP=hidePaused;
+  showPaused=function(){ r1GateNote("showPaused"); _r1SP(); r1GateNote("showPaused"); };
+  hidePaused=function(){ _r1HP(); };
 }
 
 /* ---------- realtime ---------- */
