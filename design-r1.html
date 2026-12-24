@@ -6846,6 +6846,8 @@ async function r1Hydrate(opts){
   var memRes=await sb.from("company_members").select("company_id,role,status").eq("user_id", uid);
   var mems=memRes.data||[];
   r1Suspended = mems.length>0 && mems.every(function(m){ return m.status!=="active"; });
+  window.__r1Mems = mems.map(function(m){ return m.role+":"+m.status; }).join(",");
+  window.__r1Uid = uid;
   var cids=mems.map(function(m){ return m.company_id; });
   var companies=[], statuses=[], projects=[], projMembers=[], tasks=[], invites=[], audit=[];
   if(cids.length){
@@ -7042,7 +7044,7 @@ function r1GateNote(fn){
   try{
     var me=(typeof myPerson==="function")?myPerson():null;
     var roles="-"; try{ var mp=(state.people||[]).find(function(x){ return x.id===(r1User&&r1User.id); }); if(mp&&mp.__roles) roles=Object.values(mp.__roles).join(","); }catch(e){}
-    window.__r1GateWhy=fn+" ready="+r1Ready+" susp="+r1Suspended+" meAcc="+(me?String(me.access):"null")+" roles="+roles+" err="+(window.__r1LastErr||"-");
+    window.__r1GateWhy=fn+" ready="+r1Ready+" susp="+r1Suspended+" meAcc="+(me?String(me.access):"null")+" roles="+roles+" err="+(window.__r1LastErr||"-")+" user="+((r1User&&r1User.email)||"-")+" mems="+(window.__r1Mems||"-")+" ppl="+((state.people||[]).length);
     var ps=$("#pausedScreen");
     if(ps){ var d=$("#r1GateDbg"); if(!d){ d=document.createElement("div"); d.id="r1GateDbg"; d.style.cssText="position:absolute;bottom:8px;left:8px;right:8px;font-size:10px;opacity:.6;text-align:center"; ps.appendChild(d); } d.textContent=window.__r1GateWhy; }
   }catch(e){}
