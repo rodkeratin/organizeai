@@ -6877,7 +6877,7 @@ async function r1Hydrate(opts){
       peopleMap[m.user_id].companyIds.push(m.company_id);
       peopleMap[m.user_id].__roles[m.company_id]=m.role;
       if(m.role==="owner") peopleMap[m.user_id].role="owner";
-      if(m.status!=="active") peopleMap[m.user_id].access=false;
+      if(m.company_id===cids[0]) peopleMap[m.user_id].access=(m.status==="active");
     });
     var people=Object.values(peopleMap);
     invites.forEach(function(inv){
@@ -6933,6 +6933,7 @@ async function r1Hydrate(opts){
   if(r1Suspended){ hideLogin(); showPaused(); return; }
   hidePaused();
   afterLogin();
+  try{ gateCheck(); }catch(e){}
   try{ renderCoChip(); }catch(e){}
   r1Subscribe();
 }
@@ -7022,6 +7023,15 @@ async function r1Redeem(raw){
     throw new Error(map[d.error]||"r1InviteErrGeneric");
   }
   return d;
+}
+
+/* ---------- paused screen: server state is the only authority ---------- */
+if(typeof gateCheck==="function"){
+  var _r1Gate=gateCheck;
+  gateCheck=function(){
+    _r1Gate();
+    if(r1Ready){ if(r1Suspended){ showPaused(); } else { hidePaused(); } }
+  };
 }
 
 /* ---------- realtime ---------- */
@@ -7228,7 +7238,7 @@ if(typeof a26AddPerson==="function"){
     _r1A26Add();
     var np=(state.people||[]).find(function(x){ return !before[x.id]; });
     if(np && np.email){
-      r1MintInvite(np, state.sel).then(function(){
+      r1MintInvite(np, (typeof membersFor!=="undefined"&&isUUID(membersFor))?membersFor:null).then(function(){
         try{ a26ShowAdded(np, proj()); }catch(e){}
       });
     }
