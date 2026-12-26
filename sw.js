@@ -1,5 +1,5 @@
 /* Organize AI — service worker (app shell cache + push hooks) */
-const CACHE = "organizeai-v34";
+const CACHE = "organizeai-v35";
 const SHELL = [
   "design-a28.html",
   "manifest.webmanifest",
