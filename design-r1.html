@@ -4819,6 +4819,23 @@ function zapBrainPlan(text, kind){
   return { allowed:true, lane:"paid", model:model, cls:cls, peak:peak, window: peak ? "peak" : "off-peak", prefixHash: zapPrefixHash() };
 }
 window.__zapBrain = { plan: zapBrainPlan, isPeak: zapIsPeak, classify: zapClassify, prefixHash: zapPrefixHash };
+/* ============ FREE-LANE REGISTRY (overnight wiring, 2026-12-26) ============
+   Config only: the free lanes ZAP may use BEFORE the locked paid door, in
+   order. No key is stored here, no network call is made by this block, and
+   nothing about the confirm-tap law changes. A lane is only usable when its
+   key exists on the owner's device (same key-door pattern as the paid lane).
+   Data guard (Hybrid Brain Law): lanes marked trainsOnInputs:true may only
+   ever receive the command TEXT (never documents, chats or client data) —
+   and ZAP is commands-only regardless. Canonical map:
+   ~/workspace/overnight-20261226/brain-router.config.json */
+const ZAP_FREE_LANES = [
+  { id:"groq-free",        kind:"brain",  cost:"free", trainsOnInputs:false, keySlot:"groq",        note:"Groq free tier — fast command parsing, no-training lane" },
+  { id:"sambanova-free",   kind:"brain",  cost:"free", trainsOnInputs:false, keySlot:"sambanova",   note:"SambaNova free tier (account created 2026-12-26) — 200K tok/day/model, free only while NO payment method is linked" },
+  { id:"cf-workers-ai",    kind:"brain",  cost:"free", trainsOnInputs:false, keySlot:"cloudflare",  note:"Cloudflare Workers AI free — 10,000 Neurons/day" },
+  { id:"deepseek-v4-flash",kind:"brain",  cost:"paid-cheap", trainsOnInputs:true, keySlot:"deepseek", note:"Default executor on the paid door (zapBrainPlan) — commands-only, never documents/client data" }
+];
+window.__zapBrain.freeLanes = ZAP_FREE_LANES;
+window.__zapBrain.freeLaneFor = function(kind){ return ZAP_FREE_LANES.filter(function(l){ return !kind || l.kind === kind; }); };
 function zapPaidDoor(text){
   cmdPostBot(esc(tr("paidDoorBody")));
   zapStampLane("paid");
